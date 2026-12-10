@@ -16,11 +16,12 @@ body.fullSite .desktopOption{display:inline-flex;width:100%}
 .tbd{display:inline-block;margin-left:4px;padding:1px 6px;border:1px dashed #a57538;border-radius:6px;background:#f7efe3;color:#92672d;font-size:10px;font-weight:600;white-space:nowrap;vertical-align:middle}
 .perfilCard{margin-bottom:16px}.perfilGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.perfilGrid>div{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f7f9f8}.perfilGrid small{display:block}.perfilGrid b{font-size:13px;font-weight:600}
 .parcFilters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.parcFilters .field{width:auto;min-width:160px}.parcFilters input.field{flex:1;min-width:200px}.parcPager{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--muted)}
+#modal.wide{max-width:1040px;width:calc(100vw - 32px)}.tl{display:flex;gap:4px;margin:14px 0 6px;overflow-x:auto}.tlStep{flex:1;min-width:92px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}.tlStep span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eef0f0;color:#697b7b;font-size:12px;font-weight:650}.tlStep small{font-size:10.5px;line-height:1.25}.tlStep.done span{background:#e7f1ee;color:#2e615b}.tlStep.cur span{background:#356f68;color:#fff}.tlStep.cur small{color:var(--ink);font-weight:650}.phaseSec summary{cursor:pointer;list-style:revert}.perfGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(max-width:650px){.perfilGrid{grid-template-columns:1fr}.parcFilters .field{width:100%}}
-</style></head><body><noscript><section style="padding:24px;max-width:540px;margin:20px auto;background:white;border:1px solid #e1e8e6;border-radius:14px"><h1>Insurvanta</h1><p style="margin-top:12px">O ambiente completo precisa de JavaScript. Abra o site publicado por HTTPS no Safari ou Chrome para utilizar os gráficos, cadastros e demais funcionalidades.</p></section><style>.shell{display:none!important}</style></noscript><div class="shell"><div id="shade" class="shade" onclick="closeNav()"></div><aside class="side" id="sidebar"><div class="brand"><div class="brandmark" id="brandicon"></div><div><strong>Insurvanta<span style="color:#72958a">.</span></strong><small>INSURANCE INTELLIGENCE</small></div></div><div class="switch"><label for="role">Ambiente de trabalho</label><select id="role" onchange="trocarAmbiente(this.value)"><optgroup label="Corretora (primeiro cliente)"><option value="broker:admin">Corretora · Administrador</option><option value="broker:comercial">Corretora · Comercial</option><option value="broker:financeiro">Corretora · Financeiro</option></optgroup><optgroup label="Outros ambientes (visão futura)"><option value="carrier">Seguradora</option><option value="corporate">Empresa segurada</option><option value="guest">Portal convidado</option></optgroup></select><div id="rolehint" class="rolehint"></div></div><nav id="nav"></nav><button class="btn desktopOption" id="layoutMode" onclick="toggleSiteLayout()">Ver layout de computador</button><div class="sidefoot"><span class="dot"></span> Ambiente demonstrativo<br><span style="display:block;margin-top:6px">Insurvanta V9 · Protótipo de teste · Dados fictícios</span></div></aside><section class="workspace"><header class="top"><div style="display:flex;align-items:center;gap:9px;min-width:0"><button class="iconbtn mobile" onclick="openNav()" aria-label="Abrir menu" id="menubtn"></button><div style="min-width:0"><span class="mobileBrand">Insurvanta<span style="color:#72958a">.</span></span><div class="crumb" id="crumb"></div></div></div><div class="topright"><button class="iconbtn mobileSearchAction" onclick="mobileSearch()" aria-label="Buscar apólices" id="mobileSearchBtn"></button><button class="btn primary v8Quick" onclick="v8Quick()" aria-label="Criar novo registro"><span aria-hidden="true">＋</span><span class="v8QuickText"> Novo</span></button><div class="search" id="searchbox"><span id="searchicon"></span><input aria-label="Buscar na plataforma" placeholder="Buscar na plataforma" id="globalSearch" onkeydown="if(event.key==='Enter')globalSearch()"></div><button class="iconbtn" onclick="showAlerts()" aria-label="Notificações" id="bell"></button><div class="profile"><div class="avatar" id="avatar">AC</div><div><strong id="profileName">Aurora Seguros</strong><small>Ambiente de demonstração</small></div></div></div></header><main class="main" id="main"></main></section></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><div class="toast" id="toast" role="status"></div>
+</style></head><body><noscript><section style="padding:24px;max-width:540px;margin:20px auto;background:white;border:1px solid #e1e8e6;border-radius:14px"><h1>Insurvanta</h1><p style="margin-top:12px">O ambiente completo precisa de JavaScript. Abra o site publicado por HTTPS no Safari ou Chrome para utilizar os gráficos, cadastros e demais funcionalidades.</p></section><style>.shell{display:none!important}</style></noscript><div class="shell"><div id="shade" class="shade" onclick="closeNav()"></div><aside class="side" id="sidebar"><div class="brand"><div class="brandmark" id="brandicon"></div><div><strong>Insurvanta<span style="color:#72958a">.</span></strong><small>INSURANCE INTELLIGENCE</small></div></div><div class="switch"><label for="role">Ambiente de trabalho</label><select id="role" onchange="trocarAmbiente(this.value)"><optgroup label="Corretora (primeiro cliente)"><option value="broker:admin">Corretora · Administrador</option><option value="broker:comercial">Corretora · Comercial</option><option value="broker:financeiro">Corretora · Financeiro</option></optgroup><optgroup label="Outros ambientes (visão futura)"><option value="carrier">Seguradora</option><option value="corporate">Empresa segurada</option><option value="guest">Portal convidado</option></optgroup></select><div id="rolehint" class="rolehint"></div></div><nav id="nav"></nav><button class="btn desktopOption" id="layoutMode" onclick="toggleSiteLayout()">Ver layout de computador</button><div class="sidefoot"><span class="dot"></span> Ambiente demonstrativo<br><span style="display:block;margin-top:6px">Insurvanta V10 · Protótipo de teste · Dados fictícios</span></div></aside><section class="workspace"><header class="top"><div style="display:flex;align-items:center;gap:9px;min-width:0"><button class="iconbtn mobile" onclick="openNav()" aria-label="Abrir menu" id="menubtn"></button><div style="min-width:0"><span class="mobileBrand">Insurvanta<span style="color:#72958a">.</span></span><div class="crumb" id="crumb"></div></div></div><div class="topright"><button class="iconbtn mobileSearchAction" onclick="mobileSearch()" aria-label="Buscar apólices" id="mobileSearchBtn"></button><button class="btn primary v8Quick" onclick="v8Quick()" aria-label="Criar novo registro"><span aria-hidden="true">＋</span><span class="v8QuickText"> Novo</span></button><div class="search" id="searchbox"><span id="searchicon"></span><input aria-label="Buscar na plataforma" placeholder="Buscar na plataforma" id="globalSearch" onkeydown="if(event.key==='Enter')globalSearch()"></div><button class="iconbtn" onclick="showAlerts()" aria-label="Notificações" id="bell"></button><div class="profile"><div class="avatar" id="avatar">AC</div><div><strong id="profileName">Aurora Seguros</strong><small>Ambiente de demonstração</small></div></div></div></header><main class="main" id="main"></main></section></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><div class="toast" id="toast" role="status"></div>
 <script>
 const COMERCIAL_V9='Rafael Martins';
-function ownComm(p){if(p.commissionBroker!=='Horizonte Corretora')return false;if(typeof state!=='undefined'&&state.role==='broker'&&state.perfil==='comercial')return (accounts[p.client]||{}).brokerExec===COMERCIAL_V9;return true}
+function ownComm(p){if(p.commissionBroker!=='Horizonte Corretora')return false;if(typeof state!=='undefined'&&state.role==='broker'&&['tecnico','gestor','master'].includes(state.perfil))return false;if(typeof state!=='undefined'&&state.role==='broker'&&state.perfil==='comercial')return (accounts[p.client]||{}).brokerExec===COMERCIAL_V9;return true}
 </script>
 <script>
 const icons={logo:'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m7 12 3 3 7-7"/>',dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',chart:'<path d="M3 3v18h18M7 15l4-5 4 3 6-8"/>',files:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/>',building:'<rect x="4" y="3" width="16" height="19" rx="2"/><path d="M8 7h1m6 0h1M8 11h1m6 0h1M8 15h1m6 0h1M10 22v-3h4v3"/>',shield:'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2m4 0h2"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M15 14h6M17 14h.01"/>',link:'<path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>',spark:'<path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7zM5 3v4M3 5h4M20 17v4M18 19h4"/>',bid:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 12 2 2 4-4M8 18h8"/>',gear:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',chev:'<path d="m9 18 6-6-6-6"/>',check:'<path d="m5 12 4 4L19 6"/>',upload:'<path d="M12 16V3M7 8l5-5 5 5M4 16v5h16v-5"/>',download:'<path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/>',alert:'<path d="M12 3 2 21h20zM12 9v5m0 3h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',sync:'<path d="M20 7a9 9 0 0 0-15 0L3 10m0-6v6h6M4 17a9 9 0 0 0 15 0l2-3m0 6v-6h-6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
@@ -431,7 +432,7 @@ function obrigatorios(p){
   return [
    ['Número da apólice',esc(p.id)],
    ['Seguradora',`${esc(p.carrier)}<br><small>CNPJ ${cnpj(p.carrier)} · fictício</small>`],
-   ['Segurado',`${esc(p.client)}<br><small>CNPJ ${cnpj(p.client)} · fictício</small>`],
+   ...(p.line==='Garantia'?[['Tomador (o cliente)',`${esc(p.tomador||p.client)}<br><small>CNPJ ${cnpj(p.tomador||p.client)} · fictício</small>`],['Segurado (beneficiário)',`${esc(p.beneficiario||'Beneficiário fictício')}`]]:[['Segurado',`${esc(p.client)}<br><small>CNPJ ${cnpj(p.client)} · fictício</small>`]]),
    ['Data de emissão',esc(p.issued)],
    ['Início da vigência',esc(p.start)],
    ['Fim da vigência',esc(p.expiry)],
@@ -578,7 +579,7 @@ function brokerNav(){
 }
 const oldRenderNav=renderNav;
 renderNav=function(){
-  if(isBroker()){navs.broker=brokerNav();if(state.page==='installments'&&!podeParcelas())state.page='dashboard';}
+  if(isBroker()){navs.broker=window.navHookV10?window.navHookV10(brokerNav):brokerNav();if(state.page==='installments'&&!podeParcelas())state.page='dashboard';}
   const r=roles.broker,keep=[r.name,r.initials,r.desc,r.label];
   if(isBroker()){const pf=PERFIS[state.perfil];r.name=pf.pessoa;r.initials=pf.ini;r.desc='Horizonte Corretora · '+pf.label;r.label='Corretora · '+pf.label;}
   oldRenderNav();
@@ -628,7 +629,7 @@ v8NewPolicy=function(){
    v8Field('Número da apólice *','id','text','','required maxlength="80"')+
    `<div class="formrow"><div>${v8Select('Seguradora *','carrier',state.role==='carrier'?['Aurora Seguros']:v8Carriers)}</div><div>${v8Select('Segurado *','client',clients,selectedAccount)}</div></div>`+
    v8Select('Corretora','broker',state.role==='broker'?['Horizonte Corretora']:v8Brokers)+
-   `<div class="formrow"><div>${v8Field('Data de emissão *','issued','date',v8Today,'required')}</div><div>${v8Select('Modalidade *','line',v8Lines)}</div></div>`+
+   `<div class="formrow"><div>${v8Field('Data de emissão *','issued','date',v8Today,'required')}</div><div>${v8Select('Modalidade *','line',v8Lines)}</div></div>`+`<label for="v9_sub">Submodalidade (opcional)</label><select id="v9_sub" name="sub" class="field"></select>`+
    `<div class="formrow"><div>${v8Field('Início da vigência *','start','date',v8Today,'required')}</div><div>${v8Field('Fim da vigência *','end','date','','required')}</div></div>`+
    `<div class="formrow"><div>${v8Field('Importância segurada (R$) *','limit','number','','required min="0.01" step="0.01"')}</div><div>${v8Select('Tipo de limite','basis',['Importância segurada (IS)','Limite máximo de garantia (LMG)','Limite máximo de indenização (LMI)','Outra base tarifária'])}</div></div>`+
    `<p class="muted" style="font-size:11px">Se LMG ou LMI substitui a importância segurada nos ramos em que se aplica: ${tbd()}</p>`+
@@ -641,7 +642,7 @@ v8NewPolicy=function(){
    'v8SavePolicy()','Cadastrar apólice');
   const e=document.getElementById('v8_line'),pr=document.getElementById('v8_premium'),io=document.getElementById('v8_iof');
   const calc=()=>{const p=Number(pr.value),r=Number(io.value);if(!pr.value){document.getElementById('v9_iofv').value='—';document.getElementById('v9_total').value='—';return}const i=v8Round(p*r/100);document.getElementById('v9_iofv').value=money2(i);document.getElementById('v9_total').value=money2(v8Round(p+i));};
-  e.onchange=()=>{io.value=e.value==='Seguro Garantia'?0:7.38;document.getElementById('v8_commission').value=e.value==='Seguro Garantia'?30:20;calc()};
+  e.onchange=()=>{io.value=e.value==='Garantia'?0:7.38;document.getElementById('v8_commission').value=e.value==='Garantia'?30:20;const sb=document.getElementById('v9_sub'),md=(window.MODS_V10||[]).find(m=>m.n===e.value);if(sb)sb.innerHTML='<option value="">Sem submodalidade</option>'+(md?md.subs.map(x=>'<option>'+x+'</option>').join(''):'');calc()};
   pr.oninput=calc;io.oninput=calc;e.onchange();
 };
 v8SavePolicy=function(){
@@ -656,9 +657,9 @@ v8SavePolicy=function(){
   if(state.policies.some(p=>p.id===id))return toast('Já existe uma apólice com esse número.');
   if(end<=start)return toast('O fim da vigência não pode ser anterior ao início.');
   if(premium<0||iofRate<0||iofRate>100||pct<0||pct>100)return toast('Confira prêmio, IOF e comissão.');
-  if(line==='Seguro Garantia'&&iofRate!==0)return toast('Seguro Garantia usa IOF 0%.');
+  if(line==='Garantia'&&iofRate!==0)return toast('Garantia usa IOF 0%.');
   const days=(Date.parse(end)-TODAY)/86400000,iof=v8Round(premium*iofRate/100),n=Math.max(1,Math.min(12,parseInt(f.get('nparc')||'1',10)||1)),d1=f.get('due1');
-  const p={id,client:f.get('client'),line,carrier:f.get('carrier'),broker:f.get('broker'),start:v8Date(start),expiry:v8Date(end),issued:v8Date(issued),coverages:cov,
+  const p={id,sub:f.get('sub')||'',client:f.get('client'),line,carrier:f.get('carrier'),broker:f.get('broker'),start:v8Date(start),expiry:v8Date(end),issued:v8Date(issued),coverages:cov,
     premium,limit,iofRate,iof,total:v8Round(premium+iof),limitBasis:f.get('basis'),contractRate:null,status:days<0?'Vencida':days<=90?'A renovar':'Vigente',
     quality:'Revisar',source:'Manual',claimHistoryComplete:false,commissionPct:pct,commissionPaid:0,commissionBroker:f.get('broker'),originalBroker:f.get('broker'),
     reinsurance:[],cedingPaid:0,renewStatus:'A iniciar',renewNote:'',nParcelas:n,firstDue:d1?Date.parse(d1):Date.parse(start),_novo:true};
@@ -667,6 +668,455 @@ v8SavePolicy=function(){
 
 // ---------- Início: corretora como administrador ----------
 state.role='broker';state.page='dashboard';render();
+})();
+
+// Insurvanta V10 · Área técnica (E21): perfis, demandas, cotação, propostas, condicionantes, conferência, endosso, filas e visões
+(function(){
+const D=86400000,P=window.PERFIS_V9,tbd=window.tbdV9;
+const TECH=['tecnico','gestor','master'];
+const isTech=()=>state.role==='broker'&&TECH.includes(state.perfil);
+// ---------- 18 modalidades oficiais ----------
+const MODS=[
+['01','Patrimonial','Property','Empresarial;Riscos Nomeados;Riscos Operacionais;Todos os Riscos Patrimoniais;Lucros Cessantes (BI);Lucros Cessantes Contingentes (CBI);Interrupção de Negócios;Equipamentos Móveis e Estacionários;Riscos Diversos (RD);Valores e Numerários;Roubo de Bens e Mercadorias;Condomínio Comercial e Industrial;Deterioração de Mercadorias Refrigeradas (DOS);Despesas Extraordinárias;Armazéns e Estoques'],
+['02','Responsabilidade Civil','Casualty','RC Geral (RCG);RC Operações;RC Empregador (RCE);RC Produtos;RC Produtos no Exterior;RC Prestação de Serviços;RC Obras Civis;RC Instalação e Montagem;RC Eventos;RC Estabelecimentos Comerciais;RC Estabelecimentos Industriais;RC Guarda de Veículos;RC Guarda de Bens de Terceiros;RC Concessionárias;RC Instituições de Ensino;RC Hospitais e Clínicas;RC Produtos Farmacêuticos;RC Excesso de Responsabilidade;RC Guarda-Chuva (Umbrella);Recolhimento de Produtos (Product Recall)'],
+['03','Garantia','Surety','Licitante (Bid Bond);Executante Construtor (Performance);Executante Fornecedor (Supply);Executante Prestador de Serviços (Performance);Adiantamento de Pagamento;Retenção de Pagamento;Manutenção Corretiva;Perfeito Funcionamento;Judicial Cível;Judicial Trabalhista;Judicial Fiscal;Judicial para Execução Fiscal;Administrativa;Aduaneira (Customs);Parcelamento Administrativo Fiscal;Imobiliária;Concessões;PPP;Contratos de Energia;Obrigações Contratuais;Descomissionamento;Obrigações Ambientais;Financeira;Pagamento (Payment Bond)'],
+['04','Crédito','Credit Insurance','Crédito Interno;Crédito à Exportação;Crédito Comercial;Devedor Específico (Single Risk);Carteira (Whole Turnover);Operações Estruturadas;Recebíveis;Financiamentos;Riscos Políticos (PRI);Crédito Soberano;Crédito para Agronegócio;Factoring;Carteiras de FIDC;Crédito Excedente (Excess of Loss);Fiança Locatícia Comercial;Quebra de Garantia'],
+['05','Linhas Financeiras','Financial Lines','D&O;E&O;RC de Instituições Financeiras;Fraudes em Instituições Financeiras (BBB);Crime Empresarial;Infidelidade de Empregados (Fidelity);Fraudes Eletrônicas;RC Fiduciária;Práticas Trabalhistas (EPLI);Gestores de Investimentos (IMI);Fundos de Investimentos;Oferta Pública de Valores Mobiliários (POSI);RC de Entidades;RC de Entidades de Previdência'],
+['06','Cyber e Tecnologia','Cyber & Tech','Riscos Cibernéticos;RC de Tecnologia (Tech E&O);Privacidade de Dados;Extorsão Cibernética;Interrupção de Negócios Cibernética (Cyber BI);Interrupção Cibernética Contingente (Cyber CBI);Fraudes Digitais;Engenharia Social;Conteúdo Digital (Media Liability);Recuperação de Dados;Sistemas Industriais (OT Cyber);Infraestruturas Críticas;Inteligência Artificial (AI Liability);Ativos Digitais;Custódia de Criptoativos;Data Centers;Telecomunicações'],
+['07','Fusões e Aquisições','M&A','Declarações e Garantias (W&I);Representações e Garantias Contratuais (R&W);Contingências Tributárias;Riscos Contingentes;Contingências Judiciais;Proteção de Decisões Judiciais Favoráveis;Passivos Ambientais em Aquisições;D&O Run-off;Riscos Transacionais'],
+['08','Engenharia','Engineering','Obras Civis em Construção (OCC/CAR);Instalação e Montagem (IM/EAR);OCC/IM;Quebra de Máquinas (MB);Equipamentos Eletrônicos (EEI);Equipamentos de Construção (CPM);Equipamentos de Empreiteiros;Lucros Cessantes por Quebra de Máquinas (MLOP);Atraso no Início das Operações (DSU);Perda Antecipada de Lucros (ALOP);Manutenção de Obras;Projetos de Infraestrutura;Túneis e Obras Subterrâneas;Construções Offshore;Defeitos Latentes (IDI/LDI);Riscos Decenais'],
+['09','Transportes','Cargo & Logistics','Transporte Nacional;Transporte Internacional;Importação;Exportação;RCTR-C;RC-DC;RC-V;RCTA-C;RCA-C;RCTF-C;RCOTM-C;RCTR-VI-C;Carta Azul;Operadores Logísticos;Agentes de Carga;Contêineres;Cargas de Projetos;Estoque e Transporte Integrado (Stock Throughput);Transporte de Valores;Mercadorias Refrigeradas;Transportadores de Passageiros'],
+['10','Automóveis e Frotas','Motor','Frota Corporativa;Frota de Caminhões;Frota de Ônibus;Frota de Locadoras;Frota de Motocicletas;Frota de Veículos Elétricos;RCF-V;APP;Carta Verde;Veículos de Concessionárias;Test Drive;Autoescolas;Frota Agrícola;Veículos por Assinatura;Cobertura por Utilização (UBI);Proteção Financeira Automotiva (GAP)'],
+['11','Marítimos','Marine','Cascos Marítimos (H&M);Proteção e Indenização (P&I);RC de Embarcações;RC de Estaleiros;RC de Operadores Portuários (RCOP);Terminais Portuários;Construção Naval;Perda de Aluguel de Embarcações;Guerra Marítima;Pirataria;Embarcações de Apoio Offshore (OSV);DPEM;RC de Afretadores;RC de Marinas'],
+['12','Aeronáuticos e Aeroespaciais','Aviation & Space','Cascos Aeronáuticos;RETA;RCF Aeronáutica;RC de Hangar;RC Aeroportuária;RC de Fabricantes Aeronáuticos;Drones;Helicópteros;Companhias Aéreas;Táxi Aéreo;Guerra Aeronáutica;Perda de Certificado de Habilitação de Voo (PCHV);Satélites;Lançamento Espacial;Operações Espaciais'],
+['13','Energia, Petróleo e Gás','Energy','Riscos de Petróleo;Upstream;Midstream;Downstream;Plataformas Offshore;Operações Onshore;Controle de Poços;RC de Operadores de Energia;Hidrelétricas;Termelétricas;Nucleares;Parques Eólicos;Fotovoltaicas;Biomassa;Biogás e Biometano;Hidrogênio Verde;Armazenamento de Energia (BESS);Linhas de Transmissão;Subestações;Distribuição de Energia;Garantia de Performance Energética;Perda de Geração de Energia'],
+['14','Ambientais e Climáticos','Environmental','RC Ambiental;Ambiental de Empreiteiros (CPL);Poluição de Locais (PLL);Poluição Súbita e Acidental;Poluição Gradual;Contaminação de Solo;Contaminação de Águas;Remediação Ambiental;Transporte de Resíduos;Passivos Ambientais;Desastres Ambientais;Riscos Climáticos;Créditos de Carbono;Reversão de Créditos de Carbono;Captura de Carbono (CCS)'],
+['15','Agronegócio','Agribusiness','Agrícola;Pecuário;Aquícola;Florestas;Animais;Penhor Rural;Benfeitorias e Produtos Agropecuários;Máquinas e Equipamentos Agrícolas;Produtividade Agrícola;Faturamento Agrícola;Multirrisco Rural;Granizo;Geada;Seca;Irrigação;Paramétrico Agrícola;Cédula de Produto Rural (CPR);Armazenamento de Grãos;Vida do Produtor Rural;Cooperativas Agrícolas'],
+['16','Vida e Benefícios','Employee Benefits','Vida em Grupo;Acidentes Pessoais Coletivo;Vida para Executivos;Vida para Sócios;Pessoa-Chave (Key Person);Sucessão Societária (Buy-Sell);Doenças Graves;Invalidez;Incapacidade Temporária;Funeral;Prestamista;Educacional;Viagem Corporativo;Expatriados;Vida Universal;Proteção de Renda;Saúde Empresarial;Plano de Saúde Empresarial;Plano Odontológico Empresarial;Previdência Privada Empresarial;Riscos Biométricos de EFPC'],
+['17','Riscos Especiais','Specialty','Sequestro e Resgate (K&R);Extorsão;Terrorismo;Violência Política (PV);Riscos de Guerra;Greves, Tumultos e Comoções Civis (SRCC);Sabotagem;Confisco e Expropriação (CEN);Inconvertibilidade de Moeda;Cancelamento de Contratos Governamentais;Riscos Nucleares;Catástrofes Naturais (CAT);Bens de Alto Valor (Specie);Joalherias (Jewellers Block);Obras de Arte;Propriedade Intelectual;Patentes;Desempenho Tecnológico'],
+['18','Eventos e Entretenimento','Contingency','Cancelamento de Eventos;Adiamento de Eventos;Não Comparecimento de Artistas;Shows e Festivais;Feiras e Congressos;Produções Cinematográficas;Produções Audiovisuais;Equipamentos Audiovisuais;Competições Esportivas;Atletas Profissionais;Clubes Esportivos;Premiações (Prize Indemnity);Condições Climáticas para Eventos;Interrupção de Transmissões;RC de Organizadores']
+].map(([c,n,en,s])=>({c,n,en,subs:s.split(';')}));
+const MODN=MODS.map(m=>m.n),modOf=n=>MODS.find(m=>m.n===n);
+window.MODS_V10=MODS;
+// seguradoras por modalidade (lista inicial enviada em 10/12/2026)
+const SEG={
+'Patrimonial':'MAPFRE,Tokio Marine,HDI Global,Swiss Re,Chubb,AIG,AXA,Sompo,Zurich,Allianz',
+'Responsabilidade Civil':'AIG,Chubb,Akad,AXA,Zurich,Sompo,Tokio Marine,Berkley,Fairfax,HDI Global',
+'Garantia':'Junto,Pottencial,Austral,AVLA,Swiss Re,Zurich,Chubb,Fairfax,Berkley,Tokio Marine,Akad,Daycoval,Ezze,Fator,Sompo,Mitsui Sumitomo',
+'Crédito':'Allianz Trade,Coface,Atradius,CESCE,AVLA',
+'Linhas Financeiras':'AIG,Chubb,Akad,Zurich,AXA,Berkley,Starr,Swiss Re,Sompo,Fairfax,Tokio Marine',
+'Cyber e Tecnologia':'AIG,Chubb,Akad,AXA,Tokio Marine,Zurich,Berkley',
+'Fusões e Aquisições':'AIG,Chubb,Swiss Re,Zurich',
+'Engenharia':'HDI Global,Swiss Re,Chubb,Tokio Marine,Sompo,AXA,MAPFRE,Allianz,Berkley,Akad',
+'Transportes':'Sompo,Tokio Marine,Chubb,AXA,Berkley,Akad,Ezze,Porto,Fairfax,AIG,Starr,Swiss Re',
+'Automóveis e Frotas':'Porto,Zurich,Allianz,MAPFRE,Tokio Marine,HDI Seguros,Mitsui Sumitomo,Yelum,Suhai',
+'Marítimos':'Starr,AXA,Chubb,Tokio Marine',
+'Aeronáuticos e Aeroespaciais':'Starr,AXA,Swiss Re,Tokio Marine',
+'Energia, Petróleo e Gás':'Austral,Starr,Tokio Marine,Swiss Re,HDI Global,Sompo,Chubb,AXA',
+'Ambientais e Climáticos':'AIG,Chubb,Tokio Marine,Akad',
+'Agronegócio':'Brasilseg,MAPFRE,Swiss Re,Essor,Sancor,Newe,Sompo,Fairfax',
+'Vida e Benefícios':'Icatu,MetLife,MAG,Bradesco,Porto,Zurich,Capemisa,Tokio Marine',
+'Riscos Especiais':'AXA,Tokio Marine,Fairfax,Chubb',
+'Eventos e Entretenimento':'Berkley,Tokio Marine,AIG'};
+const seguradoras=[];
+Object.entries(SEG).forEach(([m,l])=>l.split(',').forEach(n=>{let s=seguradoras.find(x=>x.nome===n);if(!s){s={nome:n,cnpj:window.cnpjV9(n),mods:[]};seguradoras.push(s)}s.mods.push(m)}));
+const segsDe=m=>seguradoras.filter(s=>s.mods.includes(m)).map(s=>s.nome);
+// ---------- converter ramos antigos para modalidades ----------
+const MAP={'Patrimonial':['Patrimonial','Empresarial'],'Responsabilidade Civil':['Responsabilidade Civil','RC Geral (RCG)'],'Seguro Garantia':['Garantia','Executante Prestador de Serviços (Performance)'],'Riscos de Engenharia':['Engenharia','Obras Civis em Construção (OCC/CAR)'],'Cyber':['Cyber e Tecnologia','Riscos Cibernéticos'],'D&O':['Linhas Financeiras','D&O'],'Transporte':['Transportes','Transporte Nacional'],'Fiança Locatícia':['Crédito','Fiança Locatícia Comercial'],'RC Ambiental':['Ambientais e Climáticos','RC Ambiental'],'Responsabilidade Civil Profissional':['Linhas Financeiras','E&O'],'Vida em Grupo':['Vida e Benefícios','Vida em Grupo'],'Lucros Cessantes':['Patrimonial','Lucros Cessantes (BI)']};
+const conv=l=>MAP[l]?MAP[l][0]:l;
+state.policies.forEach(p=>{if(MAP[p.line]){p.sub=p.sub||MAP[p.line][1];p.line=MAP[p.line][0];}});
+Object.values(accounts).forEach(a=>{if(a.risks)a.risks=[...new Set(a.risks.map(conv))]});
+try{offers.forEach(o=>o.line=conv(o.line))}catch(e){}
+v8Lines.splice(0,v8Lines.length,...MODN);
+// ---------- pessoas fictícias da área técnica ----------
+const pessoas=[
+ {nome:'Carla Nunes',papel:'Técnico',mods:['Garantia','Engenharia'],lim:50e6,visoes:['Fila','Resultados']},
+ {nome:'Bruno Lacerda',papel:'Técnico',mods:['Garantia','Transportes'],lim:5e6,visoes:['Fila','Resultados']},
+ {nome:'Diego Ramos',papel:'Técnico',mods:['Patrimonial','Responsabilidade Civil'],lim:20e6,visoes:['Fila','Resultados']},
+ {nome:'Elisa Moura',papel:'Técnico',mods:['Linhas Financeiras','Cyber e Tecnologia'],lim:null,visoes:['Fila','Resultados']},
+ {nome:'Fábio Teles',papel:'Gestor de carteira',mods:['Garantia','Patrimonial','Engenharia','Responsabilidade Civil'],lim:null,visoes:['Fila','Resultados','Gestão']},
+ {nome:'Sílvia Campos',papel:'Master da subscrição',mods:MODN.slice(),lim:null,visoes:['Fila','Resultados','Gestão','Master']}
+];
+const pessoa=n=>pessoas.find(p=>p.nome===n);
+P.tecnico={label:'Técnico',pessoa:'Carla Nunes',ini:'CN'};
+P.gestor={label:'Gestor de carteira',pessoa:'Fábio Teles',ini:'FT'};
+P.master={label:'Master da subscrição',pessoa:'Sílvia Campos',ini:'SC'};
+const eu=()=>P[state.perfil]?.pessoa;
+const carteiras={};MODN.forEach(m=>carteiras[m]={modo:'fila',vinc:{},prazo:{}});
+carteiras['Garantia'].modo='fixo';carteiras['Garantia'].vinc={'Rafael Martins':'Carla Nunes','Juliana Alves':'Bruno Lacerda','Paulo Reis':'Bruno Lacerda'};
+const prazo=(m,f)=>carteiras[m]?.prazo[f]??3;
+const habil=(n,d)=>{const x=pessoa(n);return !!x&&x.mods.includes(d.mod)&&(x.lim==null||d.is<=x.lim)};
+// ---------- dias úteis (só feriados nacionais) ----------
+const FER=new Set(['2025-11-20','2025-12-25','2026-01-01','2026-04-03','2026-04-21','2026-05-01','2026-09-07','2026-10-12','2026-11-02','2026-11-15','2026-11-20','2026-12-25','2027-01-01']);
+const iso=ms=>new Date(ms).toISOString().slice(0,10);
+const util=ms=>{const w=new Date(ms).getUTCDay();return w!==0&&w!==6&&!FER.has(iso(ms))};
+const du=(a,b=TODAY)=>{let n=0;for(let t=a+D;t<=b;t+=D)if(util(t))n++;return n};
+const voltaDU=n=>{let t=TODAY;while(n>0){t-=D;if(util(t))n--;}return t};
+const fd=ms=>ms?new Date(ms).toLocaleDateString('pt-BR',{timeZone:'UTC'}):'—';
+// ---------- fases ----------
+const FASES=['Inicial','Em cotação','Propostas recebidas','Aceita','Emissão solicitada','Emitida'];
+const FASES_END=['Solicitado','Aguardando aprovação do cliente','Na seguradora','Endosso recebido','Conferido e compartilhado'];
+const FIM=['Emitida','Recusada','Cancelada','Conferido e compartilhado'];
+const ativa=d=>!FIM.includes(d.fase);
+const perdida=d=>['Recusada','Cancelada'].includes(d.fase);
+// ---------- demandas de exemplo ----------
+const demandas=[];let seq=100;
+const avisos=[];
+function aviso(d,txt,para){avisos.unshift({quando:Date.now(),d:d.id,txt,para});}
+function hist(d,txt,quem){d.hist.unshift({quando:new Date().toLocaleString('pt-BR'),quem:quem||(eu()?eu()+' ('+P[state.perfil].label+')':'Sistema'),txt});}
+function mudaFase(d,f,txt){const de=d.fase;d.fase=f;d.desde=TODAY;d.novo=true;hist(d,(txt?txt+' · ':'')+'Fase: '+de+' → '+f);
+  const cli=['Emissão solicitada','Emitida','Conferido e compartilhado','Aguardando aprovação do cliente'].includes(f)||(f==='Propostas recebidas'&&d.props.some(p=>p.enviada));
+  aviso(d,`${d.id} · ${d.client}: ${de} → ${f}`,['comercial','técnico'].concat(cli?['cliente']:[]));}
+const comDe=c=>(accounts[c]||{}).brokerExec||'Rafael Martins';
+function nova(o){const d=Object.assign({id:'DT-'+(++seq),tipo:'Nova',sub:'',docs:[],pedidos:[],segs:[],props:[],conds:[],fups:[],hist:[],resposta:null,apolice:null,novo:false,pleitos:[]},o);d.comercial=d.comercial||comDe(d.client);d.aberta=d.aberta||voltaDU(o._ab||3);d.desde=d.desde||voltaDU(o._fa||1);demandas.push(d);return d}
+const prop=(seg,is,premio,taxa,com,o={})=>Object.assign({seg,is,premio,taxa,com,ini:'2027-01-02',fim:'2028-01-02',fechada:false,agravo:0,enviada:false,parcelas:1,coberturas:[{nome:'Cobertura básica',is,premio}],recebida:voltaDU(1)},o);
+// 1 Inicial com pedido ao comercial
+let d=nova({client:'Grupo Atlas',mod:'Garantia',sub:'Executante Construtor (Performance)',is:12e6,tecnico:'Carla Nunes',fase:'Inicial',_ab:2,_fa:2,docs:['edital-concorrencia.pdf','minuta-contrato.pdf'],beneficiario:'Prefeitura de Vila Serena (fictícia)',contrato:'CT-2026/0412'});
+d.pedidos.push({para:'comercial',quando:voltaDU(1),itens:[{txt:'Balanço 2025 auditado',ok:false},{txt:'Confirmar prazo de execução da obra',ok:true}]});hist(d,'Pedido de informações ao comercial','Carla Nunes (Técnico)');
+// 2 Em cotação parada, FUP hoje
+d=nova({client:'Arco Engenharia',mod:'Engenharia',sub:'Obras Civis em Construção (OCC/CAR)',is:30e6,tecnico:'Carla Nunes',fase:'Em cotação',_ab:9,_fa:6,docs:['cronograma-fisico.pdf','memorial-descritivo.pdf']});
+d.segs=[{nome:'Swiss Re',st:'Aguardando',desde:voltaDU(6)},{nome:'HDI Global',st:'Aguardando',desde:voltaDU(6)},{nome:'Chubb',st:'Recusou',desde:voltaDU(6),motivo:'Fora do apetite para obras subterrâneas',resp:voltaDU(3)}];
+d.fups.push({com:'Seguradora · Swiss Re',txt:'Cobrar retorno da cotação',quando:voltaDU(3),prox:TODAY});
+// 3 Propostas recebidas (3 propostas, nenhuma enviada)
+d=nova({client:'Prisma Tecnologia',mod:'Garantia',sub:'Judicial Trabalhista',is:3e6,tecnico:'Bruno Lacerda',fase:'Propostas recebidas',_ab:7,_fa:2,beneficiario:'Tribunal Regional do Trabalho (fictício)',contrato:'Processo 0000000-00.2026.5.00.0000'});
+d.segs=[{nome:'Junto',st:'Proposta recebida',desde:voltaDU(5),resp:voltaDU(2)},{nome:'Pottencial',st:'Proposta recebida',desde:voltaDU(5),resp:voltaDU(2)},{nome:'Austral',st:'Proposta recebida',desde:voltaDU(5),resp:voltaDU(3)}];
+d.props=[prop('Junto',3e6,27000,0.9,25),prop('Pottencial',3e6,24000,0.8,25,{fechada:true}),prop('Austral',3e6,29400,0.98,30)];
+// 4 Propostas enviadas ao cliente, aguardando cliente
+d=nova({client:'Grupo Atlas',mod:'Garantia',sub:'Adiantamento de Pagamento',is:8e6,tecnico:'Carla Nunes',fase:'Propostas recebidas',_ab:10,_fa:4,beneficiario:'Companhia de Saneamento (fictícia)',contrato:'CT-2026/0388'});
+d.segs=[{nome:'Zurich',st:'Proposta recebida',desde:voltaDU(8),resp:voltaDU(6)},{nome:'Sompo',st:'Proposta recebida',desde:voltaDU(8),resp:voltaDU(5)},{nome:'Fairfax',st:'Proposta recebida',desde:voltaDU(8),resp:voltaDU(5)}];
+d.props=[prop('Zurich',8e6,64000,0.8,25,{enviada:true,agravo:5}),prop('Sompo',8e6,60000,0.75,25,{enviada:true}),prop('Fairfax',8e6,72000,0.9,25)];
+// 5 Aceita com condicionantes pendentes
+d=nova({client:'Nova Energia',mod:'Garantia',sub:'Contratos de Energia',is:20e6,tecnico:'Carla Nunes',fase:'Aceita',_ab:14,_fa:2,beneficiario:'Distribuidora de Energia (fictícia)',contrato:'CCEAR-2026-077'});
+d.segs=[{nome:'Swiss Re',st:'Proposta recebida',desde:voltaDU(12),resp:voltaDU(8)},{nome:'Tokio Marine',st:'Proposta recebida',desde:voltaDU(12),resp:voltaDU(9)}];
+d.props=[prop('Swiss Re',20e6,150000,0.75,25,{enviada:true,aceita:true}),prop('Tokio Marine',20e6,164000,0.82,25,{enviada:true})];
+d.resposta={tipo:'Aceite',quando:voltaDU(2),seg:'Swiss Re'};
+d.conds=[{tipo:'CCG',nome:'Contrato de Contragarantia (CCG)',ok:false,acordo:false,social:'',sign:[]},{tipo:'Contrato final',nome:'Contrato final assinado',ok:false,arq:''}];
+// 6 Emissão solicitada, pronta para conferir
+d=nova({client:'Vértice Logística',mod:'Transportes',sub:'Transporte Nacional',is:4e6,tecnico:'Bruno Lacerda',fase:'Emissão solicitada',_ab:12,_fa:2});
+d.segs=[{nome:'Sompo',st:'Proposta recebida',desde:voltaDU(10),resp:voltaDU(7)}];d.props=[prop('Sompo',4e6,36000,0.9,20,{enviada:true,aceita:true,parcelas:4})];d.resposta={tipo:'Aceite',quando:voltaDU(4),seg:'Sompo'};
+// 7 Emissão solicitada com correção pendente
+d=nova({client:'Grupo Atlas',mod:'Garantia',sub:'Executante Prestador de Serviços (Performance)',is:5e6,tecnico:'Carla Nunes',fase:'Emissão solicitada',_ab:15,_fa:4,beneficiario:'Secretaria Estadual de Obras (fictícia)',contrato:'CT-2026/0301'});
+d.segs=[{nome:'Junto',st:'Proposta recebida',desde:voltaDU(13),resp:voltaDU(11)}];d.props=[prop('Junto',5e6,40000,0.8,25,{enviada:true,aceita:true,coberturas:[{nome:'Cobertura básica',is:5e6,premio:34000},{nome:'Trabalhista e Previdenciário',is:1e6,premio:6000}]})];d.resposta={tipo:'Aceite',quando:voltaDU(7),seg:'Junto'};
+d.conds=[{tipo:'CCG',nome:'Contrato de Contragarantia (CCG)',ok:true,acordo:true,social:'contrato-social.pdf',sign:[{papel:'Representante',nome:'Signatário Fictício A',cargo:'Diretor',email:'signatario.a@exemplo.com',cpf:'000.000.001-91'}]}];
+d.apolice={status:'Correção pendente',div:[['Prêmio líquido','R$ 40.000,00','R$ 42.500,00'],['Parcelas','1x','2x']],registro:''};
+// 8 Fila sem dono, acima do limite
+nova({client:'Ferro Azul Indústria',mod:'Patrimonial',sub:'Riscos Operacionais',is:45e6,tecnico:null,fase:'Inicial',_ab:2,_fa:2,docs:['questionario-de-risco.pdf'],novo:true});
+// 9 Fila sem dono, assumível
+nova({client:'Rio Claro Energia',mod:'Patrimonial',sub:'Empresarial',is:9e6,tecnico:null,fase:'Inicial',_ab:1,_fa:1,docs:['questionario-de-risco.pdf'],novo:true});
+// 10 Linhas Financeiras em cotação
+d=nova({client:'Prisma Tecnologia',mod:'Linhas Financeiras',sub:'D&O',is:10e6,tecnico:'Elisa Moura',fase:'Em cotação',_ab:3,_fa:1});d.segs=[{nome:'AIG',st:'Aguardando',desde:voltaDU(1)},{nome:'Chubb',st:'Aguardando',desde:voltaDU(1)},{nome:'Akad',st:'Aguardando',desde:voltaDU(1)}];
+// 11 e 15 Emitidas
+d=nova({client:'Conecta Obras',mod:'Garantia',sub:'Licitante (Bid Bond)',is:2e6,tecnico:'Carla Nunes',fase:'Emitida',_ab:12,_fa:3});d.segs=[{nome:'Pottencial',st:'Proposta recebida',desde:voltaDU(11),resp:voltaDU(9)}];d.props=[prop('Pottencial',2e6,18000,0.9,25,{enviada:true,aceita:true})];d.emitida=voltaDU(3);d.apolice={status:'Conferida',div:[],registro:'0000000000000000000'};
+d=nova({client:'Grupo Atlas',mod:'Garantia',sub:'Retenção de Pagamento',is:7e6,tecnico:'Carla Nunes',fase:'Emitida',_ab:40,_fa:25});d.segs=[{nome:'Junto',st:'Proposta recebida',desde:voltaDU(38),resp:voltaDU(35)},{nome:'Zurich',st:'Proposta recebida',desde:voltaDU(38),resp:voltaDU(33)}];d.props=[prop('Junto',7e6,42000,0.6,25,{enviada:true,aceita:true})];d.emitida=voltaDU(25);d.apolice={status:'Conferida',div:[],registro:'0000000000000000001'};
+// 12 Recusada pelo cliente
+d=nova({client:'Grupo Atlas',mod:'Responsabilidade Civil',sub:'RC Geral (RCG)',is:15e6,tecnico:'Diego Ramos',fase:'Recusada',_ab:20,_fa:5});d.segs=[{nome:'AIG',st:'Proposta recebida',desde:voltaDU(18),resp:voltaDU(14)}];d.props=[prop('AIG',15e6,96000,0.64,20,{enviada:true})];d.resposta={tipo:'Recusa',motivo:'Preço acima do orçamento',quando:voltaDU(5)};d.perda='Recusa do cliente';
+// 13 Cancelada: seguradoras não cotaram
+d=nova({client:'Arco Engenharia',mod:'Garantia',sub:'Retenção de Pagamento',is:6e6,tecnico:'Carla Nunes',fase:'Cancelada',_ab:18,_fa:6});d.segs=[{nome:'Junto',st:'Recusou',desde:voltaDU(16),motivo:'Limite de crédito do tomador',resp:voltaDU(12)},{nome:'Austral',st:'Recusou',desde:voltaDU(16),motivo:'Sem apetite',resp:voltaDU(10)}];d.perda='Seguradora não cotou';
+// 14 Endosso aguardando aprovação do cliente
+const pg=state.policies.find(p=>p.broker==='Horizonte Corretora'&&p.line==='Garantia')||state.policies[0];
+d=nova({tipo:'Endosso',pol:pg.id,client:pg.client,mod:pg.line,sub:pg.sub||'',is:pg.limit,tecnico:'Carla Nunes',fase:'Aguardando aprovação do cliente',_ab:2,_fa:2,endosso:{tipo:'Importância segurada',desc:'Aumentar a IS em 20% por aditivo contratual',mudaPremio:true,novoIS:Math.round(pg.limit*1.2),difPremio:Math.round(pg.premium*0.2)}});
+demandas.forEach(x=>{if(!x.hist.length)hist(x,'Demanda aberta a partir da oportunidade de '+x.client,'Sistema');});
+avisos.push({quando:Date.now()-3600e3,d:'DT-108',txt:'DT-108 · Ferro Azul Indústria: nova demanda acima do limite dos técnicos, na fila do gestor',para:['gestor']},{quando:Date.now()-7200e3,d:'DT-109',txt:'DT-109 · Rio Claro Energia: nova demanda na fila de Patrimonial',para:['técnico','comercial']});
+window.demandasV10=demandas;
+// ---------- visibilidade e pendência ----------
+const gestorMods=()=>state.perfil==='master'||state.perfil==='admin'?MODN:(pessoa(eu())?.mods||[]);
+function vejo(d){const pf=state.perfil;
+  if(pf==='admin'||pf==='master')return true;
+  if(pf==='gestor')return gestorMods().includes(d.mod);
+  if(pf==='tecnico')return d.tecnico===eu()||(!d.tecnico&&carteiras[d.mod].modo==='fila'&&habil(eu(),d));
+  if(pf==='comercial')return d.comercial===P.comercial.pessoa;
+  return false}
+function pend(d){
+  if(!ativa(d))return '—';
+  if(!d.tecnico)return 'gestor';
+  if(d.tipo==='Endosso')return {Solicitado:'técnico','Aguardando aprovação do cliente':'cliente','Na seguradora':'seguradora','Endosso recebido':d.apolice?.status==='Correção pendente'?'seguradora':'técnico'}[d.fase]||'técnico';
+  if(d.fase==='Inicial'){const p=d.pedidos.find(x=>x.itens.some(i=>!i.ok));return p?(p.para==='ambos'?'cliente e comercial':p.para):'técnico'}
+  if(d.fase==='Em cotação')return d.segs.some(s=>s.st==='Aguardando')?'seguradora':'técnico';
+  if(d.fase==='Propostas recebidas')return d.pleitos.some(x=>!x.ok)?'técnico':d.props.some(p=>p.enviada)?'cliente':'comercial';
+  if(d.fase==='Aceita')return d.conds.some(c=>!c.ok)?'cliente':'técnico';
+  if(d.fase==='Emissão solicitada')return 'seguradora';
+  return 'técnico'}
+const parada=d=>ativa(d)&&du(d.desde)>prazo(d.mod,d.fase);
+const fupHoje=d=>d.fups.some(f=>f.prox&&f.prox<=TODAY&&!f.feito);
+const premioD=d=>{const a=d.props.find(p=>p.aceita)||d.props[0];return a?a.premio*(1+(a.agravo||0)/100):0};
+const tagFase=f=>`<span class="tag dot ${['Recusada','Cancelada'].includes(f)?'red':['Emitida','Conferido e compartilhado'].includes(f)?'':['Aceita','Emissão solicitada','Na seguradora'].includes(f)?'blue':'warn'}">${esc(f)}</span>`;
+// ---------- fila / lista de demandas ----------
+state.tf={chip:'Todas',q:''};
+window.tfChip=c=>{state.tf.chip=c;render()};
+function lista(rows){return table5(['Demanda','Modalidade','IS','Comercial · Técnico','Fase','Dias úteis na fase','Desde a abertura','Pendência com',''],rows.map(d=>[
+ `<button class="link" onclick="abrirDem('${d.id}')"><strong>${d.id}</strong></button>${d.novo?' <span class="tag blue">Novo</span>':''}${d.tipo==='Endosso'?' <span class="tag">Endosso</span>':''}<br><small>${esc(d.client)}</small>`,
+ `${esc(d.mod)}${d.sub?`<br><small>${esc(d.sub)}</small>`:''}`,money2(d.is),
+ `${esc(d.comercial)}<br><small>${d.tecnico?esc(d.tecnico):'<b style="color:var(--amber)">Sem dono</b>'}</small>`,
+ tagFase(d.fase),ativa(d)?`${du(d.desde)} ${parada(d)?'<span class="tag red">Parada</span>':''}${fupHoje(d)?' <span class="tag warn">FUP hoje</span>':''}`:'—',ativa(d)?String(du(d.aberta)):'—',esc(pend(d)),
+ btn('Abrir',`abrirDem('${d.id}')`,'chev')]))}
+function filaPage(){
+  const pf=state.perfil,todas=demandas.filter(vejo),c=state.tf.chip,minhas=pf==='tecnico'?todas.filter(d=>d.tecnico===eu()):todas;
+  const semDono=todas.filter(d=>!d.tecnico&&ativa(d));
+  const F={'Todas':x=>true,'Ativas':ativa,'Novas':d=>d.novo,'Paradas':parada,'FUP para hoje':fupHoje,'Cobrar comercial':d=>/comercial/.test(pend(d)),'Cobrar seguradora':d=>pend(d)==='seguradora','Aguardando cliente':d=>/cliente/.test(pend(d)),'Sem dono':d=>!d.tecnico&&ativa(d),'Endossos':d=>d.tipo==='Endosso','Finalizadas':d=>!ativa(d)};
+  const rows=minhas.concat(pf==='tecnico'?semDono:[]).filter(F[c]||F.Todas).sort((a,b)=>(ativa(b)-ativa(a))||(parada(b)-parada(a))||(du(b.desde)-du(a.desde)));
+  const tit=pf==='tecnico'?'Minha fila':pf==='comercial'?'Demandas técnicas dos meus clientes':'Demandas técnicas';
+  const sub=pf==='tecnico'?`${eu()} · ${pessoa(eu()).mods.join(' e ')} · limite de IS ${pessoa(eu()).lim==null?'sem limite':money2(pessoa(eu()).lim)}`:pf==='comercial'?'Mesmas fases e tempos que o técnico vê':'Todas as demandas que você pode ver';
+  return head(tit,sub,(['comercial','admin'].includes(pf)?btn('Nova demanda técnica','novaDem()','plus',true):''),'Área técnica · '+P[pf].label)+
+  kpis([metric('Em andamento',String(minhas.filter(ativa).length),'Clique para filtrar','files',"tfChip('Ativas')"),metric('Paradas',String(minhas.filter(parada).length),'Acima do prazo da fase (padrão 3 dias úteis)','alert',"tfChip('Paradas')"),metric('FUP para hoje',String(minhas.filter(fupHoje).length),'Cobranças com data para hoje','clock',"tfChip('FUP para hoje')"),pf==='comercial'?metric('Aguardando cliente',String(minhas.filter(d=>/cliente/.test(pend(d))).length),'Você responde pelo cliente até o portal','users',"tfChip('Aguardando cliente')"):metric('Sem dono na fila',String(semDono.length),pf==='tecnico'?'Que você pode assumir':'Fila da carteira e acima do limite','users',"tfChip('Sem dono')")])+
+  `<div class="subnav">${Object.keys(F).map(k=>`<button class="btn ${k===c?'selected':''}" onclick="tfChip('${k}')">${k}</button>`).join('')}</div><section class="card">${lista(rows)}</section>
+  <div class="info">Tempo em dias úteis, sem fins de semana e feriados nacionais. Data de referência do protótipo: ${fd(TODAY)}. Antes do portal (Entrega 5), o comercial responde pelo cliente.</div>`;
+}
+// ---------- nova demanda (oportunidade) ----------
+window.novaDem=function(){
+  const cl=v8ClientNames();
+  modal('Nova demanda técnica','A oportunidade do cliente vira demanda para o técnico e o comercial ao mesmo tempo.',
+  `<form id="ndForm" onsubmit="event.preventDefault();salvarDem()"><label>Cliente (conta) *</label><select id="nd_c" class="field">${cl.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+  <div class="formrow"><div><label>Modalidade *</label><select id="nd_m" class="field" onchange="document.getElementById('nd_s').innerHTML='<option value=\\'\\'>Sem submodalidade</option>'+MODS_V10.find(m=>m.n===this.value).subs.map(s=>'<option>'+s+'</option>').join('')">${MODS.map(m=>`<option value="${esc(m.n)}" ${m.n==='Garantia'?'selected':''}>${m.c} ${esc(m.n)}</option>`).join('')}</select></div>
+  <div><label>Submodalidade (opcional)</label><select id="nd_s" class="field"><option value="">Sem submodalidade</option>${modOf('Garantia').subs.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div></div>
+  <label>Importância segurada (R$) *</label><input id="nd_is" class="field" type="number" min="1" step="0.01" required>
+  <label>Documentos da oportunidade</label><input id="nd_docs" class="field" type="file" multiple>
+  <label>Descrição</label><textarea id="nd_txt" class="field" rows="2"></textarea></form>
+  <div class="info">Distribuição: no modo "técnico fixo" vai para o técnico do comercial, se a modalidade e o limite dele permitirem. No modo "fila", entra na fila da carteira. Sem técnico possível, vai para o gestor decidir.</div>`,
+  `<button class="btn primary" type="submit" form="ndForm">${I('check',15)} Abrir demanda</button>`);
+};
+window.salvarDem=function(){
+  const c=document.getElementById('nd_c').value,m=document.getElementById('nd_m').value,is=Number(document.getElementById('nd_is').value);
+  if(!(is>0))return toast('Informe a importância segurada.');
+  const d=nova({client:c,mod:m,sub:document.getElementById('nd_s').value,is,tecnico:null,fase:'Inicial',aberta:TODAY,desde:TODAY,novo:true,docs:[...document.getElementById('nd_docs').files].map(f=>f.name)});
+  const cart=carteiras[m],vt=cart.modo==='fixo'?cart.vinc[d.comercial]:null;
+  if(vt&&habil(vt,d))d.tecnico=vt;
+  hist(d,'Demanda aberta a partir da oportunidade · '+(d.tecnico?'técnico fixo do comercial: '+d.tecnico:cart.modo==='fixo'?'técnico do comercial não pode assumir · fila do gestor':'fila da carteira '+m));
+  aviso(d,`${d.id} · ${c}: nova demanda de ${m}`,['comercial','técnico'].concat(d.tecnico?[]:['gestor']));
+  v8Log('Demanda técnica aberta',d.id);closeModal();render();abrirDem(d.id);
+};
+// ---------- detalhe da demanda ----------
+const D_=id=>demandas.find(x=>x.id===id);
+function linhaTempo(d){
+  const fs=d.tipo==='Endosso'?FASES_END.filter(f=>f!=='Aguardando aprovação do cliente'||d.endosso.mudaPremio):FASES,i=fs.indexOf(d.fase),fim=perdida(d);
+  return `<div class="tl">${fs.map((f,k)=>`<div class="tlStep ${fim?'':k<i?'done':k===i?'cur':''}"><span>${k<i&&!fim?'✓':k+1}</span><small>${esc(f)}</small></div>`).join('')}</div>${fim?`<div class="info" style="border-color:#e8c9c8;background:#f8eceb;color:#a14f50"><b>${esc(d.fase)}</b>: ${esc(d.perda||'')}${d.resposta?.motivo?' · Motivo: '+esc(d.resposta.motivo):''}${d.motivoCanc?' · Motivo: '+esc(d.motivoCanc):''}. Conta como perdida.</div>`:''}`;
+}
+const podeTec=d=>['admin','gestor','master'].includes(state.perfil)||(state.perfil==='tecnico'&&d.tecnico===eu());
+const podeCom=d=>['admin'].includes(state.perfil)||(state.perfil==='comercial'&&d.comercial===eu());
+const podeGestor=()=>['gestor','master','admin'].includes(state.perfil);
+const verTaxa=()=>state.role==='broker'&&state.perfil!=='financeiro';
+const sec=(t,b)=>`<section class="policySection"><h3>${t}</h3>${b}</section>`;
+const SECN={'Inicial':1,'Em cotação':2,'Propostas recebidas':3,'Aceita':4,'Emissão solicitada':5,'Emitida':5};
+const secF=(n,d,t,b)=>{const cur=SECN[d.fase]||9;return `<details class="policySection phaseSec" ${n>=cur||perdida(d)&&n>=3?'open':''} ${n===cur?'id="secAtual"':''}><summary><h3 style="display:inline">${t}</h3>${n<cur?' <span class="tag">Concluída</span>':''}</summary>${b}</details>`};
+window.abrirDem=function(id){
+  const d=D_(id);if(!d)return;d.novo=false;
+  let b=`<div class="policyBanner"><div><small>${esc(d.tipo==='Endosso'?'Endosso da apólice '+d.pol:'Demanda técnica')} · ${esc(d.mod)}${d.sub?' · '+esc(d.sub):''}</small><b>${money2(d.is)}</b><small>Comercial: ${esc(d.comercial)} · Técnico: ${d.tecnico?esc(d.tecnico):'sem dono'}</small></div><div>${tagFase(d.fase)}<br>${ativa(d)?`<small>${du(d.desde)} dia(s) útil(eis) na fase · prazo ${prazo(d.mod,d.fase)}</small>${parada(d)?'<br><span class="tag red">Parada</span>':''}`:''}</div></div>`+linhaTempo(d);
+  if(!d.tecnico&&ativa(d)){
+    const hs=pessoas.filter(p=>p.papel==='Técnico'&&habil(p.nome,d)).map(p=>p.nome);
+    b+=sec('Sem dono',`<p>${hs.length?'Técnicos habilitados (modalidade e limite de IS): '+esc(hs.join(', ')):'<b style="color:var(--red)">Nenhum técnico pode assumir: acima do limite ou sem a modalidade. O gestor decide.</b>'}</p>`+(state.perfil==='tecnico'&&habil(eu(),d)?btn('Assumir demanda',`assumir('${d.id}')`,'check',true):''));
+  }
+  if(podeGestor()&&ativa(d))b+=sec('Reatribuir (gestor)',`<div class="formrow"><div><select id="ra_t" class="field"><option value="">Devolver para a fila</option>${pessoas.filter(p=>p.papel==='Técnico').map(p=>`<option ${habil(p.nome,d)?'':'disabled'} ${d.tecnico===p.nome?'selected':''}>${esc(p.nome)}</option>`).join('')}<option value="__eu">Eu mesmo (${esc(eu()||'gestor')})</option></select></div><div>${btn('Reatribuir',`reatribuir('${d.id}')`,'users')}</div></div><small class="muted">Opções desabilitadas: técnico sem a modalidade ou com limite menor que a IS.</small>`);
+  b+=d.tipo==='Endosso'?blocoEndosso(d):blocoFases(d);
+  b+=sec('Follow-ups (FUP)',(d.fups.length?table5(['Com quem','O que foi cobrado','Quando','Próxima cobrança',''],d.fups.map((f,i)=>[esc(f.com),esc(f.txt),fd(f.quando),f.feito?'Resolvido':`${fd(f.prox)}${f.prox<=TODAY?' <span class="tag warn">Hoje</span>':''}`,f.feito||!podeTec(d)?'':btn('Resolvido',`fupOk('${d.id}',${i})`,'check')])):'<p class="muted">Nenhum FUP registrado.</p>')+(podeTec(d)&&ativa(d)?btn('Registrar FUP',`fupNovo('${d.id}')`,'plus'):''));
+  b+=sec('Documentos',d.docs.length?d.docs.map(x=>`<div class="accountItem"><div><strong>${esc(x)}</strong><small>Anexo fictício</small></div></div>`).join(''):'<p class="muted">Sem documentos.</p>');
+  b+=sec('Histórico',d.hist.map(h=>`<div class="accountItem"><div><strong>${esc(h.txt)}</strong><small>${esc(h.quem)} · ${esc(h.quando)}</small></div></div>`).join(''));
+  const acoes=(ativa(d)&&(podeTec(d)||podeCom(d))?btn('Cancelar demanda',`cancelarDem('${d.id}')`,'close'):'');
+  modal(d.id+' · '+d.client,(d.tipo==='Endosso'?'Endosso':'Demanda técnica')+' · aberta em '+fd(d.aberta)+' · '+du(d.aberta)+' dia(s) útil(eis) desde a abertura',b,acoes);
+  document.getElementById('modal').classList.add('wide');
+  const sa=document.getElementById('secAtual');if(sa&&sa.offsetTop>400)sa.scrollIntoView({block:'start'});
+};
+window.assumir=id=>{const d=D_(id);d.tecnico=eu();hist(d,'Assumiu a demanda');aviso(d,`${d.id}: assumida por ${eu()}`,['comercial','técnico']);render();abrirDem(id)};
+window.reatribuir=id=>{const d=D_(id),v=document.getElementById('ra_t').value;d.tecnico=v==='__eu'?eu():(v||null);hist(d,'Reatribuída para '+(d.tecnico||'a fila da carteira'));aviso(d,`${d.id}: reatribuída para ${d.tecnico||'a fila'}`,['comercial','técnico','gestor']);render();abrirDem(id);toast('Demanda reatribuída.')};
+window.cancelarDem=id=>{modal('Cancelar demanda','A demanda cancelada conta como perdida.',`<label>Motivo *</label><textarea id="cc_m" class="field" rows="2" required></textarea>`,btn('Cancelar demanda',`(function(){const m=document.getElementById('cc_m').value.trim();if(!m)return toast('Informe o motivo.');const d=demandasV10.find(x=>x.id==='${id}');d.motivoCanc=m;d.perda='Demanda cancelada';cancelaV10(d);})()`,'close',true))};
+window.cancelaV10=d=>{mudaFase(d,'Cancelada');render();abrirDem(d.id)};
+window.fupNovo=id=>{modal('Registrar FUP','Cobrança feita e próxima data.',`<form id="fpF" onsubmit="event.preventDefault();fupSalvar('${id}')"><label>Com quem *</label><select id="fp_c" class="field"><option>Comercial</option><option>Cliente</option>${D_(id).segs.map(s=>`<option>Seguradora · ${esc(s.nome)}</option>`).join('')}</select><label>O que foi cobrado *</label><input id="fp_t" class="field" required><label>Próxima cobrança *</label><input id="fp_d" class="field" type="date" required value="${iso(TODAY+2*D)}"></form>`,`<button class="btn primary" type="submit" form="fpF">${I('check',15)} Registrar</button>`)};
+window.fupSalvar=id=>{const d=D_(id),c=document.getElementById('fp_c').value;d.fups.unshift({com:c,txt:document.getElementById('fp_t').value,quando:TODAY,prox:Date.parse(document.getElementById('fp_d').value)});hist(d,'FUP com '+c);if(c==='Comercial')aviso(d,`${d.id}: cobrança do técnico para o comercial`,['comercial']);render();abrirDem(id)};
+window.fupOk=(id,i)=>{D_(id).fups[i].feito=true;abrirDem(id)};
+function blocoFases(d){
+  let h='';const T=podeTec(d)&&ativa(d),C=podeCom(d)&&ativa(d);
+  // Inicial
+  h+=secF(1,d,'1 · Análise da documentação',(d.pedidos.length?d.pedidos.map((p,pi)=>`<div class="card pad" style="margin:8px 0"><strong>Pedido para ${esc(p.para)}</strong> <small class="muted">${fd(p.quando)}</small>${p.itens.map((it,ii)=>`<div class="accountItem"><div><strong>${esc(it.txt)}</strong>${it.resp?`<small>Resposta: ${esc(it.resp)}</small>`:''}</div>${it.ok?'<span class="tag">Atendido</span>':(C&&p.para!=='cliente'||C&&p.para==='cliente'||T)&&d.fase==='Inicial'?btn('Marcar atendido',`itemOk('${d.id}',${pi},${ii})`,'check'):'<span class="tag warn">Pendente</span>'}</div>`).join('')}</div>`).join(''):'')+
+   (d.fase==='Inicial'&&T?`<div class="actions" style="justify-content:flex-start">${btn('Documentação suficiente',`docOk('${d.id}')`,'check',true)}${btn('Faltam informações',`pedirInfo('${d.id}')`,'mail')}</div>`:d.fase==='Inicial'?'<p class="muted">Aguardando análise do técnico.</p>':'<p class="muted">Concluída.</p>'));
+  // Cotação
+  if(FASES.indexOf(d.fase)>=1||perdida(d)){
+    h+=secF(2,d,'2 · Cotação · seguradoras consultadas',(d.segs.length?table5(['Seguradora','Situação','Dias úteis sem retorno',''],d.segs.map((s,i)=>[esc(s.nome),`<span class="tag dot ${s.st==='Recusou'?'red':s.st==='Aguardando'?'warn':''}">${esc(s.st)}</span>${s.motivo?'<br><small>'+esc(s.motivo)+'</small>':''}`,s.st==='Aguardando'?`${du(s.desde)} ${du(s.desde)>3?'<span class="tag red">Cobrar</span>':''}`:'—',T&&s.st==='Aguardando'&&['Em cotação','Propostas recebidas'].includes(d.fase)?btn('Lançar proposta',`propNova('${d.id}','${esc(s.nome)}')`,'plus')+btn('Recusou',`segRecusa('${d.id}',${i})`,'close'):''])):'<p class="muted">Nenhuma seguradora consultada ainda.</p>')+
+    (T&&['Em cotação','Propostas recebidas'].includes(d.fase)?btn(d.segs.length?'Incluir seguradora na cotação':'Disparar ao mercado',`disparar('${d.id}')`,'sync',!d.segs.length):'')+`<p class="muted" style="font-size:11px">"Disparar ao mercado" só registra as seguradoras escolhidas. O pedido sai fora do sistema.</p>`);
+  }
+  // Propostas
+  if(d.props.length){
+    const sel=d.props.some(p=>p.enviada);
+    h+=secF(3,d,'3 · Propostas recebidas',table5(['Seguradora','IS','Prêmio da seguradora',...(verTaxa()?['Taxa','Comissão']:[]),'Agravo','Preço ao cliente','Vigência','Situação',''],d.props.map((p,i)=>[esc(p.seg),money2(p.is),money2(p.premio),...(verTaxa()?[p.taxa.toLocaleString('pt-BR')+'%',p.com+'%']:[]),p.fechada?'<small>Valor fechado na minuta</small>':(p.agravo?'+'+p.agravo+'%':'—'),money2(p.premio*(1+p.agravo/100)),`${fd(Date.parse(p.ini))} a ${fd(Date.parse(p.fim))}`,p.aceita?'<span class="tag">Aceita</span>':p.enviada?'<span class="tag blue">Enviada ao cliente</span>':'<span class="tag gray">Não enviada</span>',(C&&d.fase==='Propostas recebidas'&&!p.fechada?btn('Agravar',`agravar('${d.id}',${i})`,'chart'):'')+btn('Ver',`propVer('${d.id}',${i})`,'eye')]))+
+    `<p class="muted" style="font-size:11px">Taxa e comissão aparecem só para a corretora. O agravo não aumenta a comissão. O comercial nunca reduz a taxa: para reduzir, faz um pleito ao técnico.</p>`+
+    (d.pleitos.length?d.pleitos.map((x,i)=>`<div class="accountItem"><div><strong>Pleito de redução: ${esc(x.txt)}</strong><small>${esc(x.quem)} · ${x.ok?'Respondido':'Aguardando técnico'}</small></div>${!x.ok&&T?btn('Responder',`pleitoOk('${d.id}',${i})`,'check'):''}</div>`).join(''):'')+
+    (d.fase==='Propostas recebidas'&&C?`<div class="actions" style="justify-content:flex-start">${btn(sel?'Alterar propostas enviadas':'Escolher e enviar ao cliente',`enviarCli('${d.id}')`,'mail',true)}${btn('Pleito de redução ao técnico',`pleito('${d.id}')`,'arrow')}${sel?btn('Registrar resposta do cliente',`respCli('${d.id}')`,'users'):''}</div>`:'')+
+    (sel?`<details style="margin-top:8px"><summary>Prévia do que o cliente vê</summary>${table5(['Seguradora','Importância segurada','Preço','Vigência','Coberturas'],d.props.filter(p=>p.enviada).map(p=>[esc(p.seg),money2(p.is),money2(p.premio*(1+p.agravo/100)),`${fd(Date.parse(p.ini))} a ${fd(Date.parse(p.fim))}`,esc(p.coberturas.map(c=>c.nome).join(', '))]))}<small class="muted">Sem taxa, sem comissão e sem o agravo.</small></details>`:''));
+  }
+  if(d.resposta)h+=sec('Resposta do cliente',`<p><b>${esc(d.resposta.tipo)}</b>${d.resposta.seg?' · '+esc(d.resposta.seg):''}${d.resposta.motivo?' · '+esc(d.resposta.motivo):''} · ${fd(d.resposta.quando)} · registrada pelo comercial (portal na Entrega 5)</p>`);
+  // Condicionantes
+  if(['Aceita','Emissão solicitada','Emitida'].includes(d.fase)){
+    h+=secF(4,d,'4 · Condicionantes da proposta',(d.conds.length?d.conds.map((c,i)=>`<div class="accountItem"><div><strong>${esc(c.nome)}</strong><small>${c.tipo==='CCG'?(c.ok?`De acordo · contrato social: ${esc(c.social)} · ${c.sign.length} signatário(s)`:'Falta: de acordo, contrato social e signatários'):c.ok?'Anexado: '+esc(c.arq):'Falta anexar o arquivo assinado'}</small></div>${c.ok?'<span class="tag">Cumprida</span>':d.fase==='Aceita'&&(C||T)?btn('Cumprir',`cond('${d.id}',${i})`,'check'):'<span class="tag warn">Pendente</span>'}</div>`).join(''):'<p class="muted">Sem condicionantes.</p>')+
+    (d.fase==='Aceita'&&T?`<div class="actions" style="justify-content:flex-start">${btn('Exigir condicionante',`condNova('${d.id}')`,'plus')}${btn('Marcar emissão como solicitada',`emissao('${d.id}')`,'check',true)}</div><p class="muted" style="font-size:11px">A assinatura do CCG é feita no portal da seguradora. O sistema só registra.</p>`:''));
+  }
+  // Conferência
+  if(['Emissão solicitada','Emitida'].includes(d.fase)){
+    h+=secF(5,d,'5 · Apólice emitida e conferência',(d.apolice?`<p>Situação: <b>${esc(d.apolice.status)}</b>${d.apolice.registro?' · Registro SUSEP '+esc(d.apolice.registro):''}</p>`+(d.apolice.div.length?table5(['Campo','Proposta aceita','Apólice (PDF)'],d.apolice.div.map(x=>[esc(x[0]),esc(x[1]),`<b style="color:var(--red)">${esc(x[2])}</b>`]))+'<p class="muted">A apólice não vai para o cliente até a seguradora corrigir.</p>':''):'<p class="muted">Aguardando o PDF da apólice.</p>')+
+    (d.fase==='Emissão solicitada'&&T?btn(d.apolice?'Anexar PDF corrigido':'Anexar PDF da apólice',`anexarApol('${d.id}')`,'upload',true):'')+(d.fase==='Emitida'&&d.polId?btn('Abrir apólice na carteira',`closeModal();policyDetail('${d.polId}')`,'files'):''));
+  }
+  return h;
+}
+window.itemOk=(id,pi,ii)=>{const d=D_(id),it=d.pedidos[pi].itens[ii];it.ok=true;it.resp='Atendido em '+fd(TODAY);hist(d,'Item atendido: '+it.txt);aviso(d,`${d.id}: resposta ao pedido de informações`,['técnico']);abrirDem(id)};
+window.docOk=id=>{const d=D_(id),p=d.pedidos.some(x=>x.itens.some(i=>!i.ok));if(p)return toast('Ainda há itens pendentes no pedido de informações.');mudaFase(d,'Em cotação','Documentação suficiente');render();abrirDem(id)};
+window.pedirInfo=id=>modal('Pedir informações complementares','Escolha para quem e liste o que falta, um item por linha.',`<form id="piF" onsubmit="event.preventDefault();pedirSalvar('${id}')"><label>Para *</label><select id="pi_p" class="field"><option value="comercial">Comercial</option><option value="cliente">Cliente</option><option value="ambos">Cliente e comercial</option></select><label>Itens *</label><textarea id="pi_i" class="field" rows="4" required placeholder="Ex.: Balanço 2025&#10;Contrato social atualizado"></textarea></form><div class="info">Antes do portal, o pedido ao cliente chega ao comercial, que responde por ele.</div>`,`<button class="btn primary" type="submit" form="piF">${I('mail',15)} Enviar pedido</button>`);
+window.pedirSalvar=id=>{const d=D_(id),pa=document.getElementById('pi_p').value,its=document.getElementById('pi_i').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!its.length)return;d.pedidos.push({para:pa,quando:TODAY,itens:its.map(t=>({txt:t,ok:false}))});hist(d,'Pedido de informações para '+pa);aviso(d,`${d.id}: pedido de informações para ${pa}`,pa==='ambos'?['comercial','cliente']:[pa]);render();abrirDem(id)};
+window.disparar=id=>{const d=D_(id),ja=d.segs.map(s=>s.nome),ls=segsDe(d.mod);modal(d.segs.length?'Incluir seguradora na cotação':'Disparar ao mercado',`Seguradoras que trabalham com ${d.mod}.`,`<form id="dsF" onsubmit="event.preventDefault();dispSalvar('${id}')">${ls.map(n=>`<label class="checkboxline" style="display:flex"><input type="checkbox" name="sg" value="${esc(n)}" ${ja.includes(n)?'checked disabled':''}> ${esc(n)}</label>`).join('')}</form><div class="info">Seguradora nova só pode ser incluída pelo gestor ou pelo administrador, na visão do gestor.</div>`,`<button class="btn primary" type="submit" form="dsF">${I('sync',15)} Registrar</button>`)};
+window.dispSalvar=id=>{const d=D_(id),n=[...document.querySelectorAll('#dsF input[name=sg]:checked:not(:disabled)')].map(x=>x.value);if(!n.length)return toast('Escolha ao menos uma seguradora.');n.forEach(x=>d.segs.push({nome:x,st:'Aguardando',desde:TODAY}));hist(d,'Disparada ao mercado: '+n.join(', '));render();abrirDem(id)};
+window.segRecusa=(id,i)=>{const d=D_(id);modal('Seguradora recusou',d.segs[i].nome,`<label>Motivo (opcional)</label><input id="sr_m" class="field">`,btn('Registrar recusa',`(function(){const d=demandasV10.find(x=>x.id==='${id}');const s=d.segs[${i}];s.st='Recusou';s.motivo=document.getElementById('sr_m').value;s.resp=TODAY;recusaChk(d);})()`,'close',true))};
+window.recusaChk=d=>{hist(d,'Seguradora recusou');if(d.segs.every(s=>s.st==='Recusou')&&!d.props.length){d.perda='Seguradora não cotou';mudaFase(d,'Cancelada','Todas as seguradoras recusaram');}render();abrirDem(d.id)};
+window.propNova=(id,seg)=>{const d=D_(id),g=d.mod==='Garantia';modal('Lançar proposta · '+seg,'O sistema lê o PDF da proposta e preenche. O técnico confere e digita taxa e comissão.',
+ `<form id="ppF" onsubmit="event.preventDefault();propSalvar('${id}','${esc(seg)}')"><label>PDF da proposta *</label><input id="pp_pdf" class="field" type="file" accept=".pdf"><button type="button" class="btn" onclick="propLer(${d.is})">${I('spark',15)} Ler PDF da proposta (simulação)</button>
+ <div class="formrow"><div><label>Importância segurada *</label><input id="pp_is" class="field" type="number" required></div><div><label>Prêmio líquido *</label><input id="pp_pr" class="field" type="number" required></div></div>
+ <div class="formrow"><div><label>Início da vigência *</label><input id="pp_i" class="field" type="date" required></div><div><label>Fim da vigência *</label><input id="pp_f" class="field" type="date" required></div></div>
+ ${g?`<div class="formrow"><div><label>Tomador</label><input class="field" readonly value="${esc(d.client)} (cliente)"></div><div><label>Segurado (beneficiário)</label><input id="pp_b" class="field" value="${esc(d.beneficiario||'')}"></div></div><label>Nº do contrato garantido</label><input id="pp_ct" class="field" value="${esc(d.contrato||'')}">`:''}
+ <label>Parcelas</label><input id="pp_n" class="field" type="number" min="1" max="12" value="1">
+ <div class="formrow"><div><label>Taxa (%) * · digitada pelo técnico</label><input id="pp_tx" class="field" type="number" step="0.0001" required></div><div><label>Comissão (%) * · digitada pelo técnico</label><input id="pp_cm" class="field" type="number" step="0.01" required></div></div>
+ <label class="checkboxline" style="display:flex"><input id="pp_fe" type="checkbox"> Minuta com valor fechado (o comercial não pode agravar)</label></form>`,`<button class="btn primary" type="submit" form="ppF">${I('check',15)} Lançar proposta</button>`)};
+window.propLer=is=>{const pr=Math.round(is*0.0085);document.getElementById('pp_is').value=is;document.getElementById('pp_pr').value=pr;document.getElementById('pp_i').value='2027-01-02';document.getElementById('pp_f').value='2028-01-02';toast('Campos preenchidos pela leitura. Confira e digite taxa e comissão.')};
+window.propSalvar=(id,seg)=>{const d=D_(id),v=k=>document.getElementById(k)?.value;const is=Number(v('pp_is')),pr=Number(v('pp_pr')),tx=Number(v('pp_tx')),cm=Number(v('pp_cm'));if(!(is>0&&pr>0&&tx>0&&cm>=0)||!v('pp_i')||!v('pp_f'))return toast('Preencha IS, prêmio, vigência, taxa e comissão.');if(v('pp_f')<=v('pp_i'))return toast('O fim da vigência não pode ser anterior ao início.');
+ d.props.push(prop(seg,is,pr,tx,cm,{ini:v('pp_i'),fim:v('pp_f'),fechada:document.getElementById('pp_fe').checked,parcelas:Number(v('pp_n'))||1,recebida:TODAY}));if(v('pp_b')!=null)d.beneficiario=v('pp_b');if(v('pp_ct')!=null)d.contrato=v('pp_ct');
+ const s=d.segs.find(x=>x.nome===seg);if(s){s.st='Proposta recebida';s.resp=TODAY;}d.docs.push('proposta-'+seg.toLowerCase().replace(/\W+/g,'-')+'.pdf');hist(d,'Proposta lançada: '+seg);
+ if(d.fase==='Em cotação')mudaFase(d,'Propostas recebidas','Primeira proposta lançada');render();abrirDem(id)};
+window.propVer=(id,i)=>{const d=D_(id),p=d.props[i];modal('Proposta · '+p.seg,'Mesmo modelo da apólice, sem número e "sem valor legal".',`<div class="detailgrid">${[['Seguradora',p.seg],['Tomador (cliente)',d.client],['Segurado (beneficiário)',d.beneficiario||'—'],['Modalidade',d.mod+(d.sub?' · '+d.sub:'')],['Nº do contrato',d.contrato||'—'],['Parcelas',p.parcelas+'x'],['Prêmio líquido',money2(p.premio)],['Vigência',fd(Date.parse(p.ini))+' a '+fd(Date.parse(p.fim))]].map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div>${table5(['Cobertura','IS','Prêmio'],p.coberturas.map(c=>[esc(c.nome),money2(c.is),money2(c.premio)]))}`,btn('Voltar',`abrirDem('${id}')`,'arrow'))};
+window.agravar=(id,i)=>{const d=D_(id),p=d.props[i];modal('Agravar taxa · '+p.seg,'O comercial pode só aumentar. A comissão não muda.',`<label>Agravo: <b id="ag_v">${p.agravo}%</b></label><input id="ag_r" type="range" min="0" max="50" step="1" value="${p.agravo}" style="width:100%" oninput="document.getElementById('ag_v').textContent=this.value+'%';document.getElementById('ag_p').textContent=(${p.premio}*(1+this.value/100)).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})"><p>Preço ao cliente: <b id="ag_p">${money2(p.premio*(1+p.agravo/100))}</b></p><div class="info">Taxa original ${p.taxa}% · a régua começa no valor atual e só sobe. Limite máximo da régua: ${tbd()}</div>`,btn('Aplicar',`(function(){const d=demandasV10.find(x=>x.id==='${id}'),p=d.props[${i}],v=Number(document.getElementById('ag_r').value);if(v<p.agravo)return toast('O comercial não reduz a taxa. Faça um pleito ao técnico.');p.agravo=v;agrHist(d,p);})()`,'check',true))};
+window.agrHist=(d,p)=>{hist(d,`Agravo em ${p.seg}: taxa ${p.taxa}% → ${(p.taxa*(1+p.agravo/100)).toFixed(4)}% (+${p.agravo}%)`);abrirDem(d.id)};
+window.pleito=id=>modal('Pleito de redução ao técnico','O comercial não reduz a taxa: pede ao técnico.',`<label>Pedido *</label><textarea id="pl_t" class="field" rows="2"></textarea>`,btn('Enviar pleito',`(function(){const d=demandasV10.find(x=>x.id==='${id}'),t=document.getElementById('pl_t').value.trim();if(!t)return;d.pleitos.push({txt:t,quem:'${esc(eu()||'')}',ok:false});pleitoHist(d);})()`,'arrow',true));
+window.pleitoHist=d=>{hist(d,'Pleito de redução ao técnico');aviso(d,`${d.id}: pleito de redução do comercial`,['técnico']);render();abrirDem(d.id)};
+window.pleitoOk=(id,i)=>{const d=D_(id);d.pleitos[i].ok=true;hist(d,'Pleito respondido');aviso(d,`${d.id}: técnico respondeu o pleito`,['comercial']);abrirDem(id)};
+window.enviarCli=id=>{const d=D_(id);modal('Escolher propostas para o cliente','Nada vai ao cliente sem o de acordo do comercial. Escolha uma ou mais.',`<form id="ecF">${d.props.map((p,i)=>`<label class="checkboxline" style="display:flex"><input type="checkbox" name="ec" value="${i}" ${p.enviada?'checked':''}> ${esc(p.seg)} · ${money2(p.premio*(1+p.agravo/100))}</label>`).join('')}</form>`,btn('Enviar ao cliente',`(function(){const d=demandasV10.find(x=>x.id==='${id}'),s=[...document.querySelectorAll('#ecF input:checked')].map(x=>+x.value);if(!s.length)return toast('Escolha ao menos uma proposta.');d.props.forEach((p,i)=>p.enviada=s.includes(i));enviouV10(d,s.length);})()`,'mail',true))};
+window.enviouV10=(d,n)=>{hist(d,n+' proposta(s) enviada(s) ao cliente');aviso(d,`${d.id}: ${n} proposta(s) enviada(s) ao cliente`,['técnico','cliente']);render();abrirDem(d.id)};
+window.respCli=id=>{const d=D_(id),env=d.props.filter(p=>p.enviada);modal('Resposta do cliente','Antes do portal, o comercial registra pelo cliente. O cliente só pede alteração; não existe substituição.',`<form id="rcF"><label>Resposta *</label><select id="rc_t" class="field" onchange="document.getElementById('rc_sg').style.display=this.value==='Aceite'?'':'none'"><option>Aceite</option><option>Recusa</option><option>Pedido de alteração</option></select><div id="rc_sg"><label>Proposta aceita</label><select id="rc_s" class="field">${env.map(p=>`<option>${esc(p.seg)}</option>`).join('')}</select></div><label>Motivo ou pedido (obrigatório na recusa e na alteração)</label><textarea id="rc_m" class="field" rows="2" placeholder="Ex.: reduzir a IS para R$ 6 milhões"></textarea></form>`,btn('Registrar',`respSalvar('${id}')`,'check',true))};
+window.respSalvar=id=>{const d=D_(id),t=document.getElementById('rc_t').value,m=document.getElementById('rc_m').value.trim();if(t!=='Aceite'&&!m)return toast('Informe o motivo ou o pedido.');
+ if(t==='Aceite'){const s=document.getElementById('rc_s').value;d.props.forEach(p=>p.aceita=p.seg===s);d.resposta={tipo:'Aceite',seg:s,quando:TODAY};if(!d.conds.length&&d.mod==='Garantia')d.conds=[{tipo:'CCG',nome:'Contrato de Contragarantia (CCG)',ok:false,acordo:false,social:'',sign:[]}];mudaFase(d,'Aceita','Cliente aceitou '+s);}
+ else if(t==='Recusa'){d.resposta={tipo:'Recusa',motivo:m,quando:TODAY};d.perda='Recusa do cliente';mudaFase(d,'Recusada','Cliente recusou');}
+ else{d.resposta={tipo:'Pedido de alteração',motivo:m,quando:TODAY};d.props.forEach(p=>p.enviada=false);hist(d,'Cliente pediu alteração: '+m);aviso(d,`${d.id}: cliente pediu alteração (${m})`,['comercial','técnico']);d.desde=TODAY;}
+ render();abrirDem(id)};
+window.condNova=id=>modal('Exigir condicionante','Para a emissão.',`<select id="cn_t" class="field"><option>CCG</option><option>Documento complementar</option><option>Contrato final</option></select><label>Nome do documento (para documento complementar)</label><input id="cn_n" class="field">`,btn('Incluir',`(function(){const d=demandasV10.find(x=>x.id==='${id}'),t=document.getElementById('cn_t').value;d.conds.push({tipo:t==='Contrato final'?'Contrato final':t==='CCG'?'CCG':'Documento',nome:t==='CCG'?'Contrato de Contragarantia (CCG)':t==='Contrato final'?'Contrato final assinado':(document.getElementById('cn_n').value||'Documento complementar'),ok:false,sign:[],arq:''});abrirDem(d.id);})()`,'plus',true));
+window.cond=(id,i)=>{const d=D_(id),c=d.conds[i];if(c.tipo!=='CCG')return modal(c.nome,'Anexe o arquivo.',`<input id="cd_a" class="field" type="file">`,btn('Anexar',`(function(){const d=demandasV10.find(x=>x.id==='${id}'),f=document.getElementById('cd_a').files[0];if(!f)return toast('Anexe o arquivo.');d.conds[${i}].arq=f.name;d.conds[${i}].ok=true;hist(d,'Condicionante cumprida: '+d.conds[${i}].nome);abrirDem(d.id);})()`,'upload',true));
+ modal('CCG · signatários','Visível só para o comercial da conta, o técnico da demanda, o gestor e o administrador. Use dados fictícios no teste.',`<form id="ccgF"><label class="checkboxline" style="display:flex"><input id="cg_a" type="checkbox"> De acordo com o CCG</label><label>Contrato social *</label><input id="cg_s" class="field" type="file"><div id="cg_l"></div>${btn('Representante',"ccgLinha('Representante')",'plus')}${btn('Validador',"ccgLinha('Validador')",'plus')}${btn('Testemunha',"ccgLinha('Testemunha')",'plus')}</form><div class="info">A assinatura é feita no portal da seguradora. Aqui só fica o registro.</div>`,btn('Concluir',`ccgSalvar('${id}',${i})`,'check',true));ccgLinha('Representante')};
+window.ccgLinha=p=>{document.getElementById('cg_l').insertAdjacentHTML('beforeend',`<div class="card pad ccgL" data-p="${p}" style="margin:8px 0"><strong>${p}</strong><div class="formrow"><div><input class="field" placeholder="Nome" data-k="nome"></div><div><input class="field" placeholder="Cargo" data-k="cargo"></div></div><div class="formrow"><div><input class="field" placeholder="E-mail" data-k="email"></div><div><input class="field" placeholder="CPF" data-k="cpf"></div></div></div>`)};
+window.ccgSalvar=(id,i)=>{const d=D_(id),c=d.conds[i],a=document.getElementById('cg_a').checked,s=document.getElementById('cg_s').files[0];const sg=[...document.querySelectorAll('.ccgL')].map(el=>{const o={papel:el.dataset.p};el.querySelectorAll('input').forEach(x=>o[x.dataset.k]=x.value.trim());return o});
+ if(!a||!s||!sg.length||sg.some(x=>!x.nome||!x.cargo||!x.email||!x.cpf))return toast('Marque de acordo, anexe o contrato social e preencha nome, cargo, e-mail e CPF de cada signatário.');
+ Object.assign(c,{acordo:true,social:s.name,sign:sg,ok:true});hist(d,'CCG cumprido com '+sg.length+' signatário(s)');abrirDem(id)};
+window.emissao=id=>{const d=D_(id),f=d.conds.filter(c=>!c.ok);if(f.length)return toast('Falta cumprir: '+f.map(c=>c.nome).join(', ')+'.');mudaFase(d,'Emissão solicitada','Pedido feito à seguradora fora do sistema');render();abrirDem(id)};
+window.anexarApol=id=>{const d=D_(id);modal('Anexar PDF da apólice','O sistema lê o PDF e compara com a proposta aceita, cobertura por cobertura.',`<input id="ap_f" class="field" type="file" accept=".pdf"><label>Simulação do resultado da leitura</label><select id="ap_s" class="field"><option value="ok">PDF igual à proposta aceita</option><option value="premio">Prêmio diferente</option><option value="tomador">Tomador diferente do cliente</option><option value="parcela">Vencimento de parcela diferente</option></select><div class="info">Compara: seguradora, tomador (cliente) e CNPJ, segurado (beneficiário), modalidade, coberturas (IS, prêmio e vigência), prêmio líquido, IOF, prêmio total, parcelas e vencimentos, corretora (código SUSEP e CNPJ) e nº do contrato. A comissão não é conferida, porque não vem na apólice.</div>`,btn('Conferir',`conferir('${id}')`,'check',true))};
+window.conferir=id=>{const d=D_(id),a=d.props.find(p=>p.aceita)||d.props[0],s=document.getElementById('ap_s').value;
+ const div={premio:[['Prêmio líquido',money2(a.premio),money2(a.premio*1.06)]],tomador:[['Tomador',d.client,'Outra empresa (fictícia)']],parcela:[['Vencimento da 1ª parcela','02/01/2027','02/02/2027']],ok:[]}[s];
+ d.apolice={status:div.length?'Correção pendente':'Conferida sem divergência',div,registro:''};hist(d,div.length?'Apólice com divergência · correção pedida à seguradora':'Apólice conferida sem divergência');
+ if(div.length)aviso(d,`${d.id}: apólice com divergência, não compartilhada com o cliente`,['técnico','comercial']);
+ if(!div.length)return modal('Apólice conferida','Tudo bate com a proposta aceita.',`<p>Confirme com um clique para cadastrar a apólice, compartilhar com o cliente e avisar o comercial.</p><label>Registro SUSEP da apólice</label><input id="ap_r" class="field" value="0000000000000000099">`,btn('Confirmar apólice',`confirmarApol('${id}')`,'check',true));
+ abrirDem(id)};
+window.confirmarApol=id=>{const d=D_(id),a=d.props.find(p=>p.aceita)||d.props[0],reg=document.getElementById('ap_r').value;const pid='AP-'+d.id.replace('DT-','2026-T');
+ const iof=d.mod==='Garantia'?0:Math.round(a.premio*7.38)/100,st=Date.parse(a.ini),fi=Date.parse(a.fim),fmt=ms=>fd(ms);
+ state.policies.unshift({id:pid,client:d.client,line:d.mod,sub:d.sub,carrier:a.seg,broker:'Horizonte Corretora',start:fmt(st),expiry:fmt(fi),issued:fmt(TODAY),premium:a.premio*(1+a.agravo/100),limit:a.is,iofRate:iof?7.38:0,iof,total:a.premio*(1+a.agravo/100)+iof,limitBasis:'Importância segurada (IS)',contractRate:a.taxa,status:'Vigente',quality:'Validado',source:'PDF + IA',claimHistoryComplete:true,commissionPct:a.com,commissionPaid:0,commissionBroker:'Horizonte Corretora',originalBroker:'Horizonte Corretora',reinsurance:[],cedingPaid:0,renewStatus:'A iniciar',renewNote:'',coverages:a.coberturas.map(c=>c.nome).join('; '),nParcelas:a.parcelas,firstDue:st,_v9:true,tomador:d.client,beneficiario:d.beneficiario,contrato:d.contrato,registro:reg,cobs:a.coberturas,endossos:[],demanda:d.id});
+ d.polId=pid;d.apolice.registro=reg;d.apolice.status='Conferida';d.emitida=TODAY;mudaFase(d,'Emitida','Apólice confirmada e compartilhada com o cliente');aviso(d,`${d.id}: apólice ${pid} de acordo com a proposta e compartilhada com o cliente`,['comercial','cliente']);v8Log('Apólice emitida pela área técnica',pid);render();abrirDem(id);toast('Apólice cadastrada e compartilhada com o cliente.')};
+// ---------- endosso ----------
+function blocoEndosso(d){const e=d.endosso,T=podeTec(d)&&ativa(d),C=podeCom(d)&&ativa(d);
+ let h=sec('Pedido de endosso',`<div class="detailgrid">${[['Apólice',d.pol],['Tipo',e.tipo],['Pedido',e.desc],['Muda o prêmio?',e.mudaPremio?'Sim':'Não'],...(e.novoIS?[['Nova IS',money2(e.novoIS)]]:[]),...(e.difPremio?[['Diferença de prêmio estimada',money2(e.difPremio)]]:[]),...(e.motivo?[['Motivo do cancelamento',e.motivo]]:[])].map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div>`);
+ if(d.fase==='Solicitado'&&T)h+=sec('Próximo passo',btn('Pedido feito à seguradora',`endFase('${d.id}','Na seguradora')`,'arrow',true));
+ if(d.fase==='Aguardando aprovação do cliente')h+=sec('Aprovação do cliente',`<p>O endosso muda o prêmio. Só com o aceite do cliente o técnico pede à seguradora.</p>`+(C||T?btn('Cliente aprovou',`endFase('${d.id}','Na seguradora')`,'check',true)+btn('Cliente recusou',`endRecusa('${d.id}')`,'close'):''));
+ if(['Na seguradora','Endosso recebido'].includes(d.fase)&&T)h+=sec('Endosso emitido',(d.apolice?`<p>Situação: <b>${esc(d.apolice.status)}</b></p>`+(d.apolice.div.length?table5(['Campo','Pedido','Endosso (PDF)'],d.apolice.div.map(x=>x.map(esc))):''):'')+btn(d.apolice?'Anexar PDF corrigido':'Anexar PDF do endosso',`endAnexar('${d.id}')`,'upload',true));
+ return h}
+window.endFase=(id,f)=>{const d=D_(id);mudaFase(d,f);render();abrirDem(id)};
+window.endRecusa=id=>{const d=D_(id);d.perda='Recusa do cliente';d.resposta={tipo:'Recusa',motivo:'Cliente não aprovou a diferença de prêmio',quando:TODAY};mudaFase(d,'Recusada');render();abrirDem(id)};
+window.endAnexar=id=>modal('Anexar PDF do endosso','Conferido com o pedido, com a mesma regra da apólice.',`<input class="field" type="file" accept=".pdf"><select id="en_s" class="field"><option value="ok">Endosso igual ao pedido</option><option value="div">Endosso diferente do pedido</option></select>`,btn('Conferir',`endConferir('${id}')`,'check',true));
+window.endConferir=id=>{const d=D_(id),e=d.endosso,ok=document.getElementById('en_s').value==='ok';if(d.fase==='Na seguradora')mudaFase(d,'Endosso recebido');
+ if(!ok){d.apolice={status:'Correção pendente',div:[['Nova IS',money2(e.novoIS||0),money2((e.novoIS||0)*0.9)]]};hist(d,'Endosso com divergência · não vai ao cliente');render();return abrirDem(id)}
+ const p=state.policies.find(x=>x.id===d.pol);const n=(p.endossos=p.endossos||[]).length+1;
+ if(e.tipo==='Cancelamento'){p.status='Cancelada'}else if(e.novoIS){p.limit=e.novoIS;}
+ if(e.difPremio){p.premium+=e.difPremio;p.iof=Math.round(p.premium*p.iofRate)/100;p.total=p.premium+p.iof;}
+ p.endossos.push({n,data:fd(TODAY),tipo:e.tipo,desc:e.desc});d.apolice={status:'Conferido',div:[]};mudaFase(d,'Conferido e compartilhado','Endosso nº '+n+' aplicado à apólice');render();abrirDem(id);toast('Endosso aplicado e compartilhado com o cliente.')};
+window.pedirEndosso=pid=>{const p=state.policies.find(x=>x.id===pid);modal('Pedir endosso · '+pid,'Antes do portal, o comercial pede pelo cliente.',`<form id="peF" onsubmit="event.preventDefault();endSalvar('${pid}')"><label>Tipo *</label><select id="pe_t" class="field" onchange="document.getElementById('pe_mot').style.display=this.value==='Cancelamento'?'':'none';document.getElementById('pe_isw').style.display=this.value==='Importância segurada'?'':'none'"><option>Importância segurada</option><option>Vigência</option><option>Objeto ou contrato</option><option>Dados cadastrais</option><option>Cancelamento</option><option>Outro</option></select>
+ <div id="pe_isw"><label>Nova IS (R$)</label><input id="pe_is" class="field" type="number" value="${Math.round(p.limit*1.2)}"></div><label>Descrição do pedido *</label><textarea id="pe_d" class="field" rows="2" required></textarea><div id="pe_mot" style="display:none"><label>Motivo do cancelamento *</label><input id="pe_m" class="field"></div>
+ <label class="checkboxline" style="display:flex"><input id="pe_p" type="checkbox"> Muda o prêmio (passa pela aprovação do cliente antes da seguradora)</label></form>`,`<button class="btn primary" type="submit" form="peF">${I('check',15)} Pedir endosso</button>`)};
+window.endSalvar=pid=>{const p=state.policies.find(x=>x.id===pid),t=document.getElementById('pe_t').value,ds=document.getElementById('pe_d').value.trim(),m=document.getElementById('pe_m').value.trim(),mp=document.getElementById('pe_p').checked;
+ if(!ds)return toast('Descreva o pedido.');if(t==='Cancelamento'&&!m)return toast('O cancelamento exige um motivo.');
+ const orig=demandas.find(x=>x.polId===pid);const tec=orig?.tecnico||null;
+ const d=nova({tipo:'Endosso',pol:pid,client:p.client,mod:p.line,sub:p.sub||'',is:p.limit,tecnico:tec,fase:mp?'Aguardando aprovação do cliente':'Solicitado',aberta:TODAY,desde:TODAY,novo:true,endosso:{tipo:t,desc:ds,motivo:m,mudaPremio:mp,novoIS:t==='Importância segurada'?Number(document.getElementById('pe_is').value):null,difPremio:mp?Math.round(p.premium*0.1):0}});
+ if(!d.tecnico){const cart=carteiras[d.mod],vt=cart.modo==='fixo'?cart.vinc[d.comercial]:null;if(vt&&habil(vt,d))d.tecnico=vt;}
+ hist(d,'Endosso pedido: '+t);aviso(d,`${d.id}: pedido de endosso da apólice ${pid}`,['técnico','comercial']);closeModal();render();abrirDem(d.id)};
+// ---------- detalhe da apólice: garantia e endossos ----------
+const prevDetail=policyDetail;
+policyDetail=function(id){prevDetail(id);const p=state.policies.find(x=>x.id===id),m=document.getElementById('modal');if(!p||!m||m.querySelector('.v10Sec'))return;
+ const obr=m.querySelector('.obrigSec .detailgrid');if(obr&&p.sub)obr.insertAdjacentHTML('beforeend',`<div><small>Submodalidade (opcional)</small><strong>${esc(p.sub)}</strong></div>`);
+ let h='';
+ if(p.line==='Garantia')h+=`<section class="policySection v10Sec"><h3>Garantia · contrato, registro e coberturas</h3><div class="detailgrid">${[['Nº do contrato garantido',esc(p.contrato||'CT-0000/0000 (fictício)')],['Registro SUSEP da apólice',esc(p.registro||'Consulta disponível 7 dias úteis após a emissão')],['Corretora',`Horizonte Corretora<br><small>CNPJ ${cnpjV9('Horizonte Corretora')} · SUSEP 000000 · fictícios</small>`]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>${table5(['Cobertura','Importância segurada','Prêmio','Vigência'],(p.cobs||[{nome:'Cobertura básica',is:p.limit,premio:p.premium}]).map(c=>[esc(c.nome),money2(c.is),money2(c.premio),esc(p.start+' a '+p.expiry)]))}</section>`;
+ h+=`<section class="policySection v10Sec"><h3>Endossos</h3>${(p.endossos||[]).length?table5(['Nº','Data','Tipo','Pedido'],p.endossos.map(e=>[String(e.n),e.data,esc(e.tipo),esc(e.desc)])):'<p class="muted">Nenhum endosso. Endosso 0 = apólice original.</p>'}${demandas.filter(x=>x.pol===p.id&&ativa(x)).map(x=>`<div class="accountItem"><div><strong>${x.id} · ${esc(x.endosso.tipo)}</strong><small>${esc(x.fase)}</small></div>${btn('Abrir',`abrirDem('${x.id}')`,'chev')}</div>`).join('')}${state.role==='broker'&&['admin','comercial','tecnico','gestor'].includes(state.perfil)&&p.broker==='Horizonte Corretora'&&p.status!=='Cancelada'?btn('Pedir endosso',`pedirEndosso('${p.id}')`,'plus',true):''}</section>`;
+ const foot=m.querySelector('.modalfoot');foot?foot.insertAdjacentHTML('beforebegin',h):m.insertAdjacentHTML('beforeend',h)};
+// ---------- resultados ----------
+state.rp='90 dias';
+function noPeriodo(ms){const lim={'Este mês':TODAY-new Date(TODAY).getUTCDate()*D,'90 dias':TODAY-90*D,'12 meses':TODAY-365*D}[state.rp];return ms>=lim}
+window.listaModal=(t,ids)=>{modal(t,ids.length+' demanda(s)',`<section class="card">${lista(ids.map(D_))}</section>`)};
+function resultadosPage(){
+ const pf=state.perfil,base=demandas.filter(d=>pf==='tecnico'?d.tecnico===eu():vejo(d));
+ const em=base.filter(d=>d.fase==='Emitida'&&noPeriodo(d.emitida||0)),pe=base.filter(d=>perdida(d)&&noPeriodo(d.desde)),an=base.filter(ativa),nv=base.filter(d=>noPeriodo(d.aberta)),pa=base.filter(parada);
+ const k=(l,r,ic)=>metric(l,String(r.length),money2(r.reduce((s,d)=>s+premioD(d),0))+' em prêmio · ver demandas',ic,`listaModal('${l}',${JSON.stringify(r.map(d=>d.id)).replace(/"/g,"'")})`);
+ const segs={};base.forEach(d=>d.segs.forEach(s=>{const o=segs[s.nome]=segs[s.nome]||{c:0,r:0,p:0,t:[]};o.c++;if(s.st!=='Aguardando'){o.r++;o.t.push(du(s.desde,s.resp||TODAY))}if(s.st==='Proposta recebida')o.p++}));
+ return head(pf==='tecnico'?'Meus resultados':'Resultados da área técnica',`Quantidade e prêmio · ${pf==='tecnico'?eu():'carteiras que você vê'}`,`<select class="field" style="width:auto" onchange="state.rp=this.value;render()">${['Este mês','90 dias','12 meses'].map(x=>`<option ${state.rp===x?'selected':''}>${x}</option>`).join('')}</select>`,'Área técnica · '+P[pf].label)+
+ kpis([k('Emitidas',em,'check'),k('Perdidas',pe,'alert'),k('Em andamento',an,'clock'),k('Novas',nv,'plus'),k('Paradas',pa,'alert')])+
+ `<div class="gridEqual"><section class="card pad">${ch('Perdidas por motivo','Recusa do cliente, seguradora que não cotou e demanda cancelada')}${['Recusa do cliente','Seguradora não cotou','Demanda cancelada'].map(m=>{const r=pe.filter(d=>d.perda===m);return `<button class="alertrow alertButton" onclick="listaModal('${m}',${JSON.stringify(r.map(d=>d.id)).replace(/"/g,"'")})"><div style="flex:1;text-align:left"><h3>${m}</h3><p>${r.length} demanda(s) · ${money2(r.reduce((s,d)=>s+premioD(d),0))}</p></div>${I('chev',14)}</button>`}).join('')}</section>
+ <section class="card pad">${ch('Retorno das seguradoras','Quantas responderam e em quanto tempo')}${table5(['Seguradora','Consultada em','Respondeu','Propostas','Tempo médio (dias úteis)'],Object.entries(segs).sort((a,b)=>b[1].c-a[1].c).map(([n,o])=>[esc(n),String(o.c),String(o.r),String(o.p),o.t.length?(o.t.reduce((a,b)=>a+b,0)/o.t.length).toFixed(1):'—']))}</section></div>`;
+}
+// ---------- gestor e master ----------
+state.gTab=null;
+window.gTab=m=>{state.gTab=m;if(state.perfil==='master'&&state.page!=='tecGestor'){state.page='tecGestor'}render()};
+function gestorPage(){
+ const mods=gestorMods(),usadas=state.perfil==='gestor'?mods:mods.filter(m=>demandas.some(d=>d.mod===m)||m===state.gTab);if(!state.gTab||!mods.includes(state.gTab))state.gTab=usadas[0];
+ const m=state.gTab,cart=carteiras[m],ds=demandas.filter(d=>d.mod===m),tecs=pessoas.filter(p=>p.papel==='Técnico'&&p.mods.includes(m));
+ const ids=r=>JSON.stringify(r.map(d=>d.id)).replace(/"/g,"'");
+ const sd=ds.filter(d=>!d.tecnico&&ativa(d));
+ return head(state.perfil==='master'?'Carteira '+m:'Visão do gestor de carteira',state.perfil==='master'?'Aberta a partir da visão master':`${eu()} · gere ${mods.join(', ')}`,state.perfil==='master'?btn('Voltar à visão master',"go('tecMaster')",'arrow'):'','Área técnica · '+P[state.perfil].label)+
+ `<div class="subnav">${usadas.map(x=>`<button class="btn ${x===m?'selected':''}" onclick="gTab('${esc(x)}')">${esc(x)}</button>`).join('')}</div>`+
+ kpis([metric('Em andamento',String(ds.filter(ativa).length),'Ver demandas','files',`listaModal('Em andamento',${ids(ds.filter(ativa))})`),metric('Paradas',String(ds.filter(parada).length),'Acima do prazo da fase','alert',`listaModal('Paradas',${ids(ds.filter(parada))})`),metric('Sem dono',String(sd.length),'Fila e acima do limite','users',`listaModal('Sem dono',${ids(sd)})`),metric('Emitidas (90 dias)',String(ds.filter(d=>d.fase==='Emitida'&&(d.emitida||0)>=TODAY-90*D).length),'Ver demandas','check',`listaModal('Emitidas',${ids(ds.filter(d=>d.fase==='Emitida'))})`)])+
+ (sd.length?`<section class="card pad" style="border-color:#e3c39a">${ch('Fila sem dono e acima do limite','Destaque para o gestor decidir')}${lista(sd)}</section>`:'')+
+ `<section class="card pad">${ch('Técnicos da carteira','Clique nos números para abrir as demandas')}${table5(['Técnico','Limite de IS','Em andamento','Paradas','Emitidas','Perdidas'],tecs.map(t=>{const r=ds.filter(d=>d.tecnico===t.nome);return [esc(t.nome),t.lim==null?'Sem limite':money2(t.lim),...[r.filter(ativa),r.filter(parada),r.filter(d=>d.fase==='Emitida'),r.filter(perdida)].map((x,i)=>`<button class="link" onclick="listaModal('${esc(t.nome)}',${ids(x)})">${x.length}</button>`)]}))}</section>`+
+ `<div class="gridEqual"><section class="card pad">${ch('Como as demandas chegam','Técnico fixo por comercial ou fila da carteira')}<select class="field" onchange="cartModo('${esc(m)}',this.value)"><option value="fixo" ${cart.modo==='fixo'?'selected':''}>Técnico fixo por comercial</option><option value="fila" ${cart.modo==='fila'?'selected':''}>Fila da carteira</option></select>
+ ${cart.modo==='fixo'?table5(['Comercial','Técnico vinculado'],['Rafael Martins','Juliana Alves','Paulo Reis','Lívia Santos','Marcos Tavares'].map(c=>[esc(c),`<select class="field" onchange="cartVinc('${esc(m)}','${esc(c)}',this.value)"><option value="">Fila do gestor</option>${tecs.map(t=>`<option ${cart.vinc[c]===t.nome?'selected':''}>${esc(t.nome)}</option>`).join('')}</select>`])):'<p class="muted" style="margin-top:8px">A demanda entra na fila e um técnico habilitado assume.</p>'}
+ <p class="muted" style="font-size:11px">Se o técnico não puder assumir (modalidade ou limite), a demanda vai para a fila do gestor.</p></section>
+ <section class="card pad">${ch('Prazo por fase','Dias úteis até destacar como "Parada" · padrão 3')}${table5(['Fase','Dias úteis'],FASES.slice(0,5).map(f=>[esc(f),`<input class="field" type="number" min="1" max="60" style="width:90px" value="${prazo(m,f)}" onchange="cartPrazo('${esc(m)}','${esc(f)}',this.value)">`]))}</section></div>`+
+ `<section class="card pad">${ch('Seguradoras de '+m,'Gestor e administrador incluem seguradora nova',btn('Incluir seguradora',`segNova('${esc(m)}')`,'plus'))}${table5(['Seguradora','CNPJ','Modalidades'],seguradoras.filter(s=>s.mods.includes(m)).map(s=>[esc(s.nome),esc(s.cnpj)+' <small>fictício</small>',esc(s.mods.join(', '))]))}<p class="muted" style="font-size:11px">Lista inicial de 10/12/2026. Atuação registrada não garante apetite atual.</p></section>`;
+}
+window.cartModo=(m,v)=>{carteiras[m].modo=v;v8Log('Modo de distribuição de '+m+': '+v,m);render()};
+window.cartVinc=(m,c,t)=>{if(t)carteiras[m].vinc[c]=t;else delete carteiras[m].vinc[c];toast('Vínculo salvo.')};
+window.cartPrazo=(m,f,v)=>{carteiras[m].prazo[f]=Math.max(1,Number(v)||3);render();toast('Prazo atualizado.')};
+window.segNova=m=>modal('Incluir seguradora','Nome, CNPJ e modalidades.',`<form id="snF" onsubmit="event.preventDefault();segSalvar()"><label>Nome *</label><input id="sn_n" class="field" required><label>CNPJ *</label><input id="sn_c" class="field" required placeholder="00.000.000/0000-00"><label>Modalidades *</label>${MODN.map(x=>`<label class="checkboxline" style="display:flex"><input type="checkbox" name="sm" value="${esc(x)}" ${x===m?'checked':''}> ${esc(x)}</label>`).join('')}</form>`,`<button class="btn primary" type="submit" form="snF">${I('check',15)} Incluir</button>`);
+window.segSalvar=()=>{const n=document.getElementById('sn_n').value.trim(),c=document.getElementById('sn_c').value.replace(/\D/g,''),ms=[...document.querySelectorAll('#snF input[name=sm]:checked')].map(x=>x.value);if(!n||c.length!==14||!ms.length)return toast('Informe nome, CNPJ com 14 dígitos e ao menos uma modalidade.');if(seguradoras.some(s=>s.cnpj.replace(/\D/g,'')===c))return toast('Esse CNPJ já está cadastrado.');seguradoras.push({nome:n,cnpj:c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'),mods:ms});closeModal();render();toast('Seguradora incluída.')};
+function masterPage(){
+ const ids=r=>JSON.stringify(r.map(d=>d.id)).replace(/"/g,"'"),all=demandas;
+ return head('Visão master da subscrição','Toda a área técnica · clique em uma carteira para abrir','', 'Área técnica · '+P[state.perfil].label)+
+ kpis([metric('Em andamento',String(all.filter(ativa).length),'Todas as carteiras','files',`listaModal('Em andamento',${ids(all.filter(ativa))})`),metric('Paradas',String(all.filter(parada).length),'Acima do prazo','alert',`listaModal('Paradas',${ids(all.filter(parada))})`),metric('Sem dono',String(all.filter(d=>!d.tecnico&&ativa(d)).length),'Com os gestores','users',`listaModal('Sem dono',${ids(all.filter(d=>!d.tecnico&&ativa(d)))})`),metric('Emitidas',String(all.filter(d=>d.fase==='Emitida').length),money2(all.filter(d=>d.fase==='Emitida').reduce((s,d)=>s+premioD(d),0))+' em prêmio','check',`listaModal('Emitidas',${ids(all.filter(d=>d.fase==='Emitida'))})`)])+
+ `<section class="card pad">${ch('Carteiras (18 modalidades)','Mesmos indicadores do gestor, somados')}${table5(['Nº','Carteira','Gestor','Técnicos','Em andamento','Paradas','Sem dono','Emitidas','Perdidas',''],MODS.map(md=>{const r=all.filter(d=>d.mod===md.n),g=pessoas.filter(p=>p.papel==='Gestor de carteira'&&p.mods.includes(md.n)).map(p=>p.nome).join(', ')||'—';return [md.c,`${esc(md.n)}<br><small>${esc(md.en)}</small>`,esc(g),String(pessoas.filter(p=>p.papel==='Técnico'&&p.mods.includes(md.n)).length),String(r.filter(ativa).length),String(r.filter(parada).length),String(r.filter(d=>!d.tecnico&&ativa(d)).length),String(r.filter(d=>d.fase==='Emitida').length),String(r.filter(perdida).length),btn('Abrir',`gTab('${esc(md.n)}')`,'chev')]}))}</section>`;
+}
+// ---------- perfis (administrador) ----------
+const perfLog=[];
+function perfisPage(){
+ return head('Perfis da área técnica','Marque as carteiras, o limite de IS e as visões de cada pessoa.','','Corretora · Administrador')+
+ `<section class="card pad">${table5(['Pessoa','Papel','Modalidades (carteiras)','Limite de IS','Visões',''],pessoas.map((p,i)=>[esc(p.nome),esc(p.papel),p.mods.length===18?'Todas as 18':esc(p.mods.join(', ')),p.lim==null?'Sem limite':money2(p.lim),esc(p.visoes.join(', ')),btn('Editar',`perfEdit(${i})`,'gear')]))}</section>`+
+ `<section class="card pad">${ch('Mudanças de perfil','Quem mudou e quando')}${perfLog.length?perfLog.map(l=>`<div class="accountItem"><div><strong>${esc(l.txt)}</strong><small>${esc(l.quem)} · ${esc(l.quando)}</small></div></div>`).join(''):'<p class="muted">Nenhuma mudança nesta sessão.</p>'}</section>`;
+}
+window.perfEdit=i=>{const p=pessoas[i];modal('Perfil · '+p.nome,p.papel,`<form id="pfF"><h3>Modalidades</h3><div class="perfGrid">${MODS.map(m=>`<label class="checkboxline" style="display:flex"><input type="checkbox" name="pm" value="${esc(m.n)}" ${p.mods.includes(m.n)?'checked':''}> ${m.c} ${esc(m.n)}</label>`).join('')}</div><h3 style="margin-top:10px">Limite de importância segurada</h3><label class="checkboxline" style="display:flex"><input id="pf_sl" type="checkbox" ${p.lim==null?'checked':''}> Sem limite</label><input id="pf_l" class="field" type="number" value="${p.lim||''}" placeholder="R$"><h3 style="margin-top:10px">Visões</h3>${['Fila','Resultados','Gestão','Master'].map(v=>`<label class="checkboxline" style="display:flex"><input type="checkbox" name="pv" value="${v}" ${p.visoes.includes(v)?'checked':''}> ${v}</label>`).join('')}</form>`,btn('Salvar',`perfSalvar(${i})`,'check',true))};
+window.perfSalvar=i=>{const p=pessoas[i],ms=[...document.querySelectorAll('#pfF input[name=pm]:checked')].map(x=>x.value);if(!ms.length)return toast('Marque ao menos uma modalidade.');p.mods=ms;p.lim=document.getElementById('pf_sl').checked?null:(Number(document.getElementById('pf_l').value)||null);p.visoes=[...document.querySelectorAll('#pfF input[name=pv]:checked')].map(x=>x.value);perfLog.unshift({txt:'Perfil de '+p.nome+' alterado',quem:eu()+' (Administrador)',quando:new Date().toLocaleString('pt-BR')});closeModal();render();toast('Perfil salvo.')};
+// ---------- avisos ----------
+const prevAlerts=showAlerts;
+showAlerts=function(){if(state.role!=='broker'||state.perfil==='financeiro')return prevAlerts();
+ const alvo={comercial:'comercial',tecnico:'técnico',gestor:'gestor',master:'gestor',admin:null}[state.perfil];
+ const ls=avisos.filter(a=>{const d=D_(a.d);return d&&vejo(d)&&(!alvo||a.para.includes(alvo)||a.para.includes('técnico')&&state.perfil!=='comercial')});
+ modal('Avisos da área técnica','No sistema e também por e-mail',ls.map(a=>`<button class="alertrow alertButton" onclick="abrirDem('${a.d}')"><div style="flex:1;text-align:left"><h3>${esc(a.txt)}</h3><p>Para: ${esc(a.para.join(', '))}${a.para.includes('cliente')?' (cliente: por e-mail; portal na Entrega 5)':''} · <span class="tag gray">também por e-mail</span></p></div>${I('chev',14)}</button>`).join('')||'<p class="muted">Sem avisos.</p>')};
+// ---------- navegação ----------
+pages.tecFila=filaPage;pages.tecResultados=resultadosPage;pages.tecGestor=gestorPage;pages.tecMaster=masterPage;pages.tecPerfis=perfisPage;
+window.navHookV10=base=>{
+ const pf=state.perfil,cons=['Consulta',[['policies','Carteira de apólices','files'],['partners','Clientes e seguradoras','users'],['renewals','Renovações','calendar'],['claims','Sinistros','shield']]];
+ if(pf==='tecnico')return [['Área técnica',[['tecFila','Minha fila','clock'],['tecResultados','Meus resultados','chart']]],cons];
+ if(pf==='gestor')return [['Área técnica',[['tecGestor','Visão do gestor','users'],['tecFila','Demandas das carteiras','clock'],['tecResultados','Resultados','chart']]],cons];
+ if(pf==='master')return [['Área técnica',[['tecMaster','Visão master','dashboard'],['tecFila','Todas as demandas','clock'],['tecResultados','Resultados','chart']]],cons];
+ const b=base();
+ if(pf==='comercial')b.push(['Área técnica',[['tecFila','Demandas dos meus clientes','clock']]]);
+ if(pf==='admin')b.push(['Área técnica',[['tecFila','Demandas técnicas','clock'],['tecPerfis','Perfis da área técnica','gear']]]);
+ return b};
+const HOME={tecnico:'tecFila',gestor:'tecGestor',master:'tecMaster'};
+const prevTroca=window.trocarAmbiente;
+window.trocarAmbiente=v=>{prevTroca(v);state.tf.chip='Todas';state.gTab=null;if(HOME[state.perfil]&&state.role==='broker'){state.page=HOME[state.perfil];render();}};
+const prevDash=pages.dashboard;pages.dashboard=function(){if(isTech()){state.page=HOME[state.perfil];return pages[state.page]()}return prevDash()};
+// opções do seletor
+const og=document.querySelector('#role optgroup');og.insertAdjacentHTML('beforeend','<option value="broker:tecnico">Corretora · Técnico</option><option value="broker:gestor">Corretora · Gestor de carteira</option><option value="broker:master">Corretora · Master da subscrição</option>');
+render();
 })();
 
 </script></body></html>
