@@ -1481,8 +1481,8 @@ const perfAnt=state.perfil;state.perfil='admin';pages.installments();state.perfi
 const parc=window.parcelasV9;
 state.policies.filter(p=>p.endParc).forEach(p=>{const e=p.endParc;for(let k=1;k<=e.parcelas;k++){const due=e.first+(k-1)*30*D,iof=p.iofRate/100;
  parc.push({id:p.id+'/E'+e.n+'-'+k,pol:p.id,end:e.n,k,n:e.parcelas,due,valCli:Math.round(e.valor*(1+iof)/e.parcelas*100)/100,valCom:Math.round(e.valor*p.commissionPct/100/e.parcelas*100)/100,status:due<TODAY-45*D?'Pago':due<TODAY?'Em validação':null,hist:[]})}});
-// ---------- regra de atraso (14/12): dia 10 do mês seguinte; o financeiro pode mudar ----------
-state.finRegra={tipo:'dia',dia:10,n:4,log:[]};
+// ---------- regra de atraso (15/12): a partir de 3 dias após o vencimento; o financeiro pode mudar ----------
+state.finRegra={tipo:'dias',dia:10,n:3,log:[]};
 const prazoSeg=x=>{const d=new Date(x.due);return state.finRegra.tipo==='dia'?Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,state.finRegra.dia):x.due+state.finRegra.n*D};
 // D46: usa os status do E20. Recebida = Pago; Em atraso = sem pagamento da seguradora depois do prazo; Aguardando = ainda no prazo
 const sit=x=>x.status==='Pago'?'Recebida':TODAY>prazoSeg(x)?'Em atraso':'Aguardando confirmação';
@@ -1494,9 +1494,22 @@ const finAvisos=[];window.finAvisosV12=finAvisos;
 function avisar(ls,quem){const by={};ls.forEach(l=>{(by[l.com]=by[l.com]||[]).push(l)});
  Object.entries(by).forEach(([c,a])=>{finAvisos.unshift({comercial:c,quando:quem?TODAY:TODAY-3*D,por:quem||'Otávio Prado (Financeiro)',itens:a.map(l=>({cliente:l.cli,apolice:l.p.id,end:l.x.end||null,parcela:l.x.k+' de '+l.x.n,valor:l.x.valCli,venc:l.x.due}))});a.forEach(l=>l.x.avisado=quem?TODAY:TODAY-3*D)});return Object.keys(by)}
 {const at=todas().filter(l=>l.s==='Em atraso');avisar([...at.filter(l=>l.com==='Rafael Martins').slice(0,2),...at.filter(l=>l.com==='Paulo Reis').slice(0,1)]);}
+// ---------- boletos que vencem em até 5 dias (15/12): sinalizar comercial e cliente ----------
+const boletos=[];window.finBoletosV12=boletos;
+const diasV=x=>Math.round((x.due-TODAY)/D);
+const vence5=l=>l.s!=='Recebida'&&!['Pago','Recebido'].includes(l.x.status)&&diasV(l.x)>=0&&diasV(l.x)<=5;
+function sinalizar(ls,quem){const by={};ls.forEach(l=>{(by[l.com]=by[l.com]||[]).push(l)});
+ Object.entries(by).forEach(([c,a])=>{boletos.unshift({comercial:c,quando:quem?TODAY:TODAY-D,por:quem||'Otávio Prado (Financeiro)',itens:a.map(l=>({cliente:l.cli,apolice:l.p.id,end:l.x.end||null,parcela:l.x.k+' de '+l.x.n,valor:l.x.valCli,venc:l.x.due}))});a.forEach(l=>{l.x.sinalizado=quem?TODAY:TODAY-D})});return Object.keys(by)}
+{const v=todas().filter(vence5);sinalizar(v.filter(l=>l.com==='Rafael Martins').slice(0,2).concat(v.filter(l=>l.com==='Juliana Alves').slice(0,1)));}
 // ---------- painel de recebimentos ----------
-state.fin={mes:'2026-10',grp:'Seguradora',sit:'Todas',chave:'',sel:{}};
+state.fin={mes:'2026-10',grp:'Seguradora',sit:'Todas',chave:'',sel:{},sel5:{}};
 window.finSet=(k,v)=>{state.fin[k]=v;if(k!=='sel')state.fin.sel={};render()};
+window.finLimpaSel=()=>{state.fin.sel={};render()};
+window.finSel5=(id,on)=>{if(on)state.fin.sel5[id]=1;else delete state.fin.sel5[id];render()};
+window.finSel5Todos=()=>{todas().filter(vence5).filter(l=>!l.x.sinalizado).forEach(l=>state.fin.sel5[l.x.id]=1);render()};
+window.finSel5Limpar=()=>{state.fin.sel5={};render()};
+window.finSinalizar=()=>{const ls=todas().filter(l=>state.fin.sel5[l.x.id]&&vence5(l));if(!ls.length)return toast('Selecione boletos que vencem em até 5 dias.');
+ const cs=sinalizar(ls,P[state.perfil].pessoa+' ('+P[state.perfil].label+')');state.fin.sel5={};v8Log('Boletos sinalizados (vencem em até 5 dias)',cs.join(', '));render();toast(ls.length+' boleto(s) sinalizado(s): aviso para '+cs.join(', ')+' e para os clientes.')};
 window.finSel=(id,on)=>{if(on)state.fin.sel[id]=1;else delete state.fin.sel[id];const b=document.getElementById('finAvisarBtn');if(b)b.textContent='Avisar comerciais ('+Object.keys(state.fin.sel).length+')'};
 window.finSelTodas=()=>{const f=state.fin;finRows().filter(l=>l.s==='Em atraso').forEach(l=>f.sel[l.x.id]=1);render()};
 const GK={Seguradora:'seg',Modalidade:'mod',Cliente:'cli',Comercial:'com'};
@@ -1515,14 +1528,19 @@ function recebPage(){
   metric('Aguardando confirmação',brl(soma(doMes.filter(l=>l.s==='Aguardando confirmação'))),doMes.filter(l=>l.s==='Aguardando confirmação').length+' parcela(s) · dentro do prazo da seguradora','clock',`finSet('sit','Aguardando confirmação')`),
   metric('Em atraso',brl(soma(doMes.filter(l=>l.s==='Em atraso'))),doMes.filter(l=>l.s==='Em atraso').length+' parcela(s) · prazo vencido sem pagamento','alert',`finSet('sit','Em atraso')`),
   metric('Em atraso · todos os meses',brl(soma(atrTodos)),atrTodos.length+' parcela(s) · clique para ver','wallet',`(function(){state.fin.mes='Todos';finSet('sit','Em atraso')})()`)])+
- `<div class="info"><b>Regra de atraso:</b> ${R.tipo==='dia'?'a partir do dia '+R.dia+' do mês seguinte ao vencimento (prazo da seguradora mandar o comprovante)':R.n+' dias após o vencimento'}. O financeiro pode mudar em "Regra de atraso". Situações usam os status do E20 (D46): Recebida = Pago; Aguardando confirmação e Em atraso = Em validação, Recebido ou A vencer, conforme o prazo; Inadimplente aparece em atraso, marcado.</div>`+
+ `<div class="info"><b>Regra de atraso:</b> ${R.tipo==='dia'?'a partir do dia '+R.dia+' do mês seguinte ao vencimento (prazo da seguradora mandar o comprovante)':'a partir de '+R.n+' dias após o vencimento'}. O financeiro pode mudar em "Regra de atraso". Situações usam os status do E20 (D46): Recebida = Pago; Aguardando confirmação e Em atraso = Em validação, Recebido ou A vencer, conforme o prazo; Inadimplente aparece em atraso, marcado.</div>`+
  `<section class="card pad">${ch('Resumo por '+f.grp.toLowerCase(),(f.mes==='Todos'?'Todos os meses':mLabel(f.mes))+' · comissão a receber · clique para filtrar')}
  <div class="subnav">${Object.keys(GK).map(k=>`<button class="btn ${f.grp===k?'selected':''}" onclick="state.fin.chave='';finSet('grp','${k}')">${k}</button>`).join('')}</div>
  ${table5([f.grp,'Recebida','Aguardando confirmação','Em atraso','Total'],Object.entries(grupos).sort((a,b)=>(b[1].r+b[1].a+b[1].t)-(a[1].r+a[1].a+a[1].t)).map(([n,o])=>[`<button class="link" onclick="finSet('chave',${JSON.stringify(n).replace(/"/g,"'")})">${f.chave===n?'<b>'+esc(n)+'</b>':esc(n)}</button>`,money2(o.r),money2(o.a),o.t?`<b style="color:var(--red)">${money2(o.t)}</b>`:money2(0),money2(o.r+o.a+o.t)]))}</section>`+
+ (()=>{const v5=all.filter(vence5).sort((a,b)=>a.x.due-b.x.due),n5=Object.keys(f.sel5).length,ja=v5.filter(l=>l.x.sinalizado).length;
+ return `<section class="card pad" style="border-color:#e8d9b0">${ch('Boletos que vencem em até 5 dias',v5.length+' boleto(s) · '+ja+' já sinalizado(s) · ao sinalizar, sobe um aviso para o comercial e para o cliente')}
+ <div class="parcFilters">${btn('Selecionar todos não sinalizados','finSel5Todos()','check')}${btn('Tirar seleção','finSel5Limpar()','close')}<button class="btn primary" onclick="finSinalizar()">Sinalizar comercial e cliente (${n5})</button></div>
+ ${table5(['','Vencimento','Cliente','Seguradora · modalidade','Apólice','Parcela','Comercial','Valor do boleto','Situação'],v5.map(l=>{const x=l.x,d=diasV(x);return [`<input type="checkbox" ${f.sel5[x.id]?'checked':''} onchange="finSel5('${x.id}',this.checked)" aria-label="Selecionar">`,fd(x.due)+`<br><small>${d===0?'vence hoje':'faltam '+d+' dia(s)'}</small>`,esc(l.cli),`${esc(l.seg)}<br><small>${esc(l.mod)}</small>`,`<button class="link" onclick="policyDetail('${l.p.id}')">${esc(l.p.id)}</button>${x.end?'<br><small>Endosso nº '+x.end+'</small>':''}`,`${x.k} de ${x.n}`,esc(l.com),money2(x.valCli),x.sinalizado?`<span class="tag dot">Sinalizado</span><br><small>em ${fd(x.sinalizado)} · comercial e cliente</small>`:'<span class="tag warn">Não sinalizado</span>']}))}
+ <p class="muted" style="font-size:11px">Já sinalizado continua marcado como "Sinalizado"; dá para sinalizar de novo se precisar. O cliente recebe o aviso no sistema; o comercial, no sistema e por e-mail.</p></section>`})()+
  `<section class="card pad" id="finTable">${ch('Parcelas',rows.length+' no filtro'+(f.chave?' · '+f.grp+': '+f.chave:'')+(f.sit!=='Todas'?' · '+f.sit:''),btn('Limpar filtros',"state.fin.sit='Todas';state.fin.chave='';render()",'close'))}
  <div class="parcFilters"><select class="field" onchange="finSet('sit',this.value)">${['Todas','Recebida','Aguardando confirmação','Em atraso'].map(s=>`<option ${f.sit===s?'selected':''}>${s}</option>`).join('')}</select>
- ${btn('Selecionar todas em atraso','finSelTodas()','check')}<button id="finAvisarBtn" class="btn primary" onclick="finAvisar()">Avisar comerciais (${nSel})</button></div>
- ${table5(['','Vencimento','Cliente','Seguradora · modalidade','Apólice','Parcela','Comercial','Valor da parcela','Comissão','Situação'],rows.map(l=>{const x=l.x,a=l.s==='Em atraso';return [a?`<input type="checkbox" ${f.sel[x.id]?'checked':''} onchange="finSel('${x.id}',this.checked)" aria-label="Selecionar">`:'',fd(x.due),esc(l.cli),`${esc(l.seg)}<br><small>${esc(l.mod)}</small>`,`<button class="link" onclick="policyDetail('${l.p.id}')">${esc(l.p.id)}</button>${x.end?'<br><small>Endosso nº '+x.end+'</small>':''}`,`${x.k} de ${x.n}<br><small>faltam ${x.n-x.k}</small>`,esc(l.com),money2(x.valCli),`<b>${money2(x.valCom)}</b>`,tagSit(l.s)+(x.status==='Inadimplente'?' <span class="tag red">Inadimplente</span>':'')+(x.avisado?`<br><small>Comercial avisado em ${fd(x.avisado)}</small>`:'')+`<br><small>Prazo: ${fd(prazoSeg(x))}</small>`]}))}
+ ${btn('Selecionar todas em atraso','finSelTodas()','check')}${btn('Tirar seleção','finLimpaSel()','close')}<button id="finAvisarBtn" class="btn primary" onclick="finAvisar()">Avisar comerciais (${nSel})</button></div>
+ ${table5(['','Vencimento','Cliente','Seguradora · modalidade','Apólice','Parcela','Comercial','Valor da parcela','Comissão','Situação'],rows.map(l=>{const x=l.x,a=l.s==='Em atraso';return [a?`<input type="checkbox" ${f.sel[x.id]?'checked':''} onchange="finSel('${x.id}',this.checked)" aria-label="Selecionar">`:'',fd(x.due),esc(l.cli),`${esc(l.seg)}<br><small>${esc(l.mod)}</small>`,`<button class="link" onclick="policyDetail('${l.p.id}')">${esc(l.p.id)}</button>${x.end?'<br><small>Endosso nº '+x.end+'</small>':''}`,`${x.k} de ${x.n}<br><small>faltam ${x.n-x.k}</small>`,esc(l.com),money2(x.valCli),`<b>${money2(x.valCom)}</b>`,tagSit(l.s)+(x.status==='Inadimplente'?' <span class="tag red">Inadimplente</span>':'')+(x.avisado?`<br><span class="tag gray">Sinalizado</span><small> comercial avisado em ${fd(x.avisado)}</small>`:'')+(x.sinalizado?`<br><span class="tag gray">Boleto sinalizado</span><small> em ${fd(x.sinalizado)}</small>`:'')+`<br><small>Prazo: ${fd(prazoSeg(x))}</small>`]}))}
  <p class="muted" style="font-size:11px">Comissão estimada dividida igualmente entre as parcelas (base de cálculo no E9). Valores e nomes fictícios; só os nomes das seguradoras são reais.</p></section>`+
  (finAvisos.length?`<section class="card pad">${ch('Avisos enviados aos comerciais','No sistema e por e-mail')}${table5(['Quando','Comercial','Parcelas','Enviado por'],finAvisos.map(a=>[fd(a.quando),esc(a.comercial),a.itens.map(i=>esc(i.cliente)+' · '+esc(i.apolice)+' · '+esc(i.parcela)).join('<br>'),esc(a.por)]))}</section>`:'');
 }
@@ -1594,20 +1612,24 @@ function adminPage(){
  <section class="card pad">${ch('Área técnica (leitura)','Abrir os painéis da subscrição',btn('Painel do administrador técnico',"go('tecMaster')",'chev'))}${table5(['Com quem está','Processos'],['Área técnica','Seguradora','Comercial','Cliente'].map(g=>[g,String(pend(g).length)]))}<p class="muted" style="font-size:11px">O administrador vê a área técnica só para leitura (D52) e recebe também os avisos de vencimento das contas a pagar.</p></section></div>`;
 }
 // ---------- navegação ----------
+const prevOp=pages.opPainel;pages.opPainel=function(){const h=prevOp(),adm=state.perfil==='admin',a=boletos.filter(v=>adm||v.comercial===P.comercial.pessoa);if(!a.length)return h;
+ const sec=`<section class="card pad" style="border-color:#e8d9b0">${ch('Boletos que vencem em até 5 dias, sinalizados pelo financeiro','O cliente também recebeu o aviso no sistema')}${table5(['Sinalizado em','Comercial','Cliente','Apólice','Parcela','Valor','Vencimento'],a.flatMap(v=>v.itens.map(x=>[fd(v.quando),esc(v.comercial),esc(x.cliente),esc(x.apolice)+(x.end?'<br><small>Endosso '+x.end+'</small>':''),esc(x.parcela),money2(x.valor),fd(x.venc)])))}</section>`;
+ const i=h.lastIndexOf('<div class="info">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)};
 pages.receb=recebPage;pages.contas=contasPage;pages.adminVisao=adminPage;
 const prevHook=window.navHookV10;
 window.navHookV10=base=>{const b=prevHook(base),pf=state.perfil;
  const fin=[['receb','Recebimentos do mês','wallet'],['contas','Contas a pagar','calendar']];
- if(pf==='financeiro')b.splice(1,0,['Financeiro',fin]);
+ if(pf==='financeiro')return [['Financeiro',[...fin,['installments','Parcelas e baixas','files'],['finance','Comissões','wallet']]],...b.filter(g=>!['Visão geral','Operação'].includes(g[0]))];
  if(pf==='admin'){b.splice(1,0,['Administração',[['adminVisao','Visão do administrador','dashboard']]]);b.splice(3,0,['Financeiro',fin]);}
  return b};
 const prevAlerts=showAlerts;
 showAlerts=function(){prevAlerts();if(state.role!=='broker')return;const m=document.getElementById('modal');const h=m.querySelector('.modalhead');let x='';
  if(['admin','financeiro'].includes(state.perfil)){const cs=contas.filter(c=>stC(c)==='Vencida'||proxC(c));if(cs.length)x+=cs.map(c=>`<button class="alertrow alertButton" onclick="go('contas');closeModal()"><div style="flex:1;text-align:left"><h3>Conta a pagar: ${esc(c.desc)} · ${money2(c.valor)}</h3><p>${stC(c)==='Vencida'?'Vencida em '+fd(c.due):'Vence em '+fd(c.due)+' ('+dias(c)+' dia(s))'} · <span class="tag gray">também por e-mail</span></p></div></button>`).join('')}
  if(state.perfil==='comercial'){const a=finAvisos.filter(v=>v.comercial===P.comercial.pessoa);if(a.length)x+=a.map(v=>`<button class="alertrow alertButton" onclick="go('opPainel');closeModal()"><div style="flex:1;text-align:left"><h3>Financeiro: ${v.itens.length} parcela(s) em atraso para verificar com o cliente</h3><p>${v.itens.map(i=>esc(i.cliente)+' · '+esc(i.parcela)).join(' · ')} · ${fd(v.quando)}</p></div></button>`).join('')}
+ if(state.perfil==='comercial'){const a=boletos.filter(v=>v.comercial===P.comercial.pessoa);if(a.length)x+=a.map(v=>`<button class="alertrow alertButton" onclick="go('opPainel');closeModal()"><div style="flex:1;text-align:left"><h3>Financeiro: ${v.itens.length} boleto(s) vencem em até 5 dias</h3><p>${v.itens.map(i=>esc(i.cliente)+' · vence '+fd(i.venc)).join(' · ')} · cliente também avisado</p></div></button>`).join('')}
  if(x&&h)h.insertAdjacentHTML('afterend',`<div style="margin-bottom:10px">${x}</div>`)};
 // perfil card no painel inicial
-const oldDash=pages.dashboard;pages.dashboard=function(){const h=oldDash();if(state.role!=='broker'||!['admin','financeiro','comercial'].includes(state.perfil))return h;
+const oldDash=pages.dashboard;pages.dashboard=function(){if(state.role==='broker'&&state.perfil==='financeiro'){state.page='receb';return recebPage()}const h=oldDash();if(state.role!=='broker'||!['admin','financeiro','comercial'].includes(state.perfil))return h;
  const link=state.perfil==='comercial'?btn('Abrir painel da operação',"go('opPainel')",'clock',true):state.perfil==='financeiro'?btn('Recebimentos do mês',"go('receb')",'wallet',true)+btn('Contas a pagar',"go('contas')",'calendar'):btn('Visão do administrador',"go('adminVisao')",'dashboard',true);
  return `<div class="info" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Novo no V12:</b> ${state.perfil==='comercial'?'painel da operação da sua carteira, criar oportunidade, "Em atuação", documento complementar, endosso com anexos e comunicar sinistro.':state.perfil==='financeiro'?'recebimentos do mês com aviso de atraso ao comercial e contas a pagar.':'visão completa do comercial e do financeiro, e a área técnica para leitura.'} ${link}</div>`+h};
 state.page='dashboard';render();
