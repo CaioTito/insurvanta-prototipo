@@ -1047,8 +1047,8 @@ function filaPage(){
 function opPainel(){
   const pf=state.perfil,adm=pf==='admin',base=demandas.filter(d=>adm||d.comercial===P.comercial.pessoa);
   const av=(window.finAvisosV12||[]).filter(a=>adm||a.comercial===P.comercial.pessoa);
-  return head(adm?'Operação de todos os comerciais':'Operação da minha carteira',adm?'Todos os clientes da corretora · filtre por comercial':`${P.comercial.pessoa} · novas demandas, endossos e sinistros dos seus clientes`,
-   btn('Criar oportunidade','novaDem()','plus',true)+btn('Pedir endosso','escolherApol("endosso")','files')+btn('Comunicar sinistro','escolherApol("sinistro")','shield'),'Corretora · '+P[pf].label)+
+  return head(adm?'Operação de todos os comerciais':'Demandas',adm?'Todos os clientes da corretora · filtre por comercial':`${P.comercial.pessoa} · novas demandas, endossos e sinistros dos seus clientes`,
+   btn('Criar oportunidade','novaDem()','plus',true)+btn('Pedir endosso','escolherApol(\'endosso\')','files')+btn('Comunicar sinistro','escolherApol(\'sinistro\')','shield'),'Corretora · '+P[pf].label)+
   painelProc(base,{comercial:adm,voce:!adm,titLista:'Processos'})+
   (av.length?`<section class="card pad" style="border-color:#e8c9c8">${ch('Parcelas em atraso avisadas pelo financeiro','Verifique com o cliente')}${table5(['Aviso','Comercial','Cliente','Apólice','Parcela','Valor','Vencimento'],av.flatMap(a=>a.itens.map(x=>[fd(a.quando),esc(a.comercial),esc(x.cliente),esc(x.apolice)+(x.end?'<br><small>Endosso '+x.end+'</small>':''),esc(x.parcela),money2(x.valor),fd(x.venc)])))}</section>`:'')+
   `<div class="info">Do painel você cria oportunidade, pede endosso e comunica sinistro, sempre de um cliente ${adm?'da corretora':'da sua carteira'}. Sinistros seguem as etapas do protótipo; as regras do E14 ${tbd('a definir')}.</div>`;
@@ -1367,7 +1367,7 @@ window.navHookV10=base=>{
  if(pf==='gestor')return [['Área técnica',[['tecGestor','Painel do gerente','users'],['tecFila','Processos das modalidades','clock'],['tecResultados','Resultados','chart']]],cons];
  if(pf==='master')return [['Área técnica',[['tecMaster','Painel do administrador técnico','dashboard'],['tecGestor','Gerências','users'],['tecFila','Todos os processos','clock'],['tecResultados','Resultados','chart']]],cons];
  const b=base();
- if(pf==='comercial')b.splice(1,0,['Minha carteira',[['opPainel','Painel da operação','clock'],['tecFila','Demandas técnicas','files']]]);
+ if(pf==='comercial')b.splice(1,0,['Minha carteira',[['opPainel','Demandas','clock']]]);
  if(pf==='admin')b.splice(1,0,['Gestão da corretora',[['opPainel','Operação comercial','clock'],['tecFila','Área técnica (leitura)','files'],['tecMaster','Painel do administrador técnico','dashboard'],['tecPerfis','Perfis da área técnica','gear']]]);
  return b};
 const HOME={tecnico:'tecFila',gestor:'tecGestor',master:'tecMaster'};
@@ -1376,7 +1376,7 @@ window.trocarAmbiente=v=>{prevTroca(v);pfLimpar();state.gTab=null;state.gerVer=n
 const prevDash=pages.dashboard;pages.dashboard=function(){if(isTech()){state.page=HOME[state.perfil];return pages[state.page]()}return prevDash()};
 // opções do seletor
 const og=document.querySelector('#role optgroup');og.insertAdjacentHTML('beforeend','<option value="broker:tecnico">Corretora · Técnico</option><option value="broker:gestor">Corretora · Gerente de subscrição</option><option value="broker:master">Corretora · Administrador técnico</option>');
-window.v12tec={demandas,pend,grupoPend,atencao,ativa,du,fd,COMERCIAIS};
+window.v12tec={demandas,pend,grupoPend,atencao,ativa,du,fd,COMERCIAIS,emitP,perdP,movP,comD,premioD,melhor,pessoas,tecnicos,gestorMods,MODS,perdida,idsJ,noPeriodo,gerenteDe};
 render();
 })();
 
@@ -1615,7 +1615,7 @@ function adminPage(){
 const prevOp=pages.opPainel;pages.opPainel=function(){const h=prevOp(),adm=state.perfil==='admin',a=boletos.filter(v=>adm||v.comercial===P.comercial.pessoa);if(!a.length)return h;
  const sec=`<section class="card pad" style="border-color:#e8d9b0">${ch('Boletos que vencem em até 5 dias, sinalizados pelo financeiro','O cliente também recebeu o aviso no sistema')}${table5(['Sinalizado em','Comercial','Cliente','Apólice','Parcela','Valor','Vencimento'],a.flatMap(v=>v.itens.map(x=>[fd(v.quando),esc(v.comercial),esc(x.cliente),esc(x.apolice)+(x.end?'<br><small>Endosso '+x.end+'</small>':''),esc(x.parcela),money2(x.valor),fd(x.venc)])))}</section>`;
  const i=h.lastIndexOf('<div class="info">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)};
-pages.receb=recebPage;pages.contas=contasPage;pages.adminVisao=adminPage;
+window.v12fin={todas,contas,stC,mk,mLabel,soma};pages.receb=recebPage;pages.contas=contasPage;pages.adminVisao=adminPage;
 const prevHook=window.navHookV10;
 window.navHookV10=base=>{const b=prevHook(base),pf=state.perfil;
  const fin=[['receb','Recebimentos do mês','wallet'],['contas','Contas a pagar','calendar']];
@@ -1630,9 +1630,124 @@ showAlerts=function(){prevAlerts();if(state.role!=='broker')return;const m=docum
  if(x&&h)h.insertAdjacentHTML('afterend',`<div style="margin-bottom:10px">${x}</div>`)};
 // perfil card no painel inicial
 const oldDash=pages.dashboard;pages.dashboard=function(){if(state.role==='broker'&&state.perfil==='financeiro'){state.page='receb';return recebPage()}const h=oldDash();if(state.role!=='broker'||!['admin','financeiro','comercial'].includes(state.perfil))return h;
- const link=state.perfil==='comercial'?btn('Abrir painel da operação',"go('opPainel')",'clock',true):state.perfil==='financeiro'?btn('Recebimentos do mês',"go('receb')",'wallet',true)+btn('Contas a pagar',"go('contas')",'calendar'):btn('Visão do administrador',"go('adminVisao')",'dashboard',true);
- return `<div class="info" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Novo no V12:</b> ${state.perfil==='comercial'?'painel da operação da sua carteira, criar oportunidade, "Em atuação", documento complementar, endosso com anexos e comunicar sinistro.':state.perfil==='financeiro'?'recebimentos do mês com aviso de atraso ao comercial e contas a pagar.':'visão completa do comercial e do financeiro, e a área técnica para leitura.'} ${link}</div>`+h};
+ const link=state.perfil==='comercial'?btn('Abrir demandas',"go('opPainel')",'clock',true):state.perfil==='financeiro'?btn('Recebimentos do mês',"go('receb')",'wallet',true)+btn('Contas a pagar',"go('contas')",'calendar'):btn('Visão do administrador',"go('adminVisao')",'dashboard',true);
+ return `<div class="info" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Novo no V12:</b> ${state.perfil==='comercial'?'Demandas da sua carteira, criar oportunidade, "Em atuação", documento complementar, endosso com anexos e comunicar sinistro.':state.perfil==='financeiro'?'recebimentos do mês com aviso de atraso ao comercial e contas a pagar.':'visão completa do comercial e do financeiro, e a área técnica para leitura.'} ${link}</div>`+h};
 state.page='dashboard';render();
+})();
+
+// Insurvanta V12 · painéis em gráficos (15/12): gerente de subscrição, administrador técnico e administrador
+(function(){
+const T=window.v12tec,F=window.v12fin,D=86400000;
+// paleta categórica validada (ordem fixa): 1 azul, 2 laranja, 3 verde-água, 4 amarelo · série única no verde da marca
+const C=['#257de0','#f47230','#00b894','#f2a600'],UNI='#356f68';
+const css=`.gvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:15px}.gvGrid .card.pad{margin-bottom:0}.gvWide{grid-column:1/-1}
+.gvLeg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:-6px 0 12px}.gvLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gvRow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0}.gvRow>span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gvRow.click{cursor:pointer;border-radius:6px}.gvRow.click:hover{background:#f3f7f5}
+.gvTrack{display:flex;align-items:center;gap:6px;min-width:0}.gvStack{display:flex;height:12px;min-width:2px}.gvStack i{display:block;height:100%;border-right:2px solid #fff}.gvStack i:last-child{border-right:0;border-radius:0 4px 4px 0}
+.gvTrack b{font-size:11px;font-weight:600;white-space:nowrap;color:var(--ink)}.gvGroup{display:flex;flex-direction:column;gap:2px;min-width:0}.gvGroup .gvTrack i{display:block;height:8px;border-radius:0 4px 4px 0;min-width:2px}.gvGroup .gvTrack b{font-weight:500;color:var(--muted)}
+.gvHero{display:flex;gap:22px;flex-wrap:wrap;margin:2px 0 14px}.gvHero div{min-width:110px}.gvHero small{display:block;font-size:11px;color:var(--muted)}.gvHero strong{font-size:22px;letter-spacing:-.6px}
+.gvTip{position:fixed;z-index:200;pointer-events:none;background:#243c40;color:#fff;font-size:11.5px;padding:6px 9px;border-radius:7px;box-shadow:0 4px 18px #0003;display:none;max-width:280px;line-height:1.4}
+.gvCols svg{width:100%;height:auto;display:block}.gvCols rect[data-tip]:hover{opacity:.8}.gvStack i[data-tip]:hover,.gvGroup i[data-tip]:hover{opacity:.8}
+.gvNote{font-size:11px;color:var(--muted);margin-top:8px}@media(max-width:900px){.gvGrid{grid-template-columns:1fr}.gvRow{grid-template-columns:110px minmax(0,1fr)}}`;
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+const tip=document.createElement('div');tip.className='gvTip';document.body.appendChild(tip);
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';
+ const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16)+'px'});
+const q=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const brlK=v=>v>=1e9?'R$ '+(v/1e9).toFixed(1).replace('.',',')+' bi':v>=1e6?'R$ '+(v/1e6).toFixed(1).replace('.',',')+' mi':v>=1e3?'R$ '+Math.round(v/1e3)+' mil':'R$ '+Math.round(v);
+const num=v=>String(Math.round(v));
+const leg=series=>series.length<2?'':`<div class="gvLeg">${series.map((s,i)=>`<span><i style="background:${s.c||C[i]}"></i>${q(s.n)}</span>`).join('')}</div>`;
+const card=(t,sub,body,o={})=>`<section class="card pad ${o.wide?'gvWide':''}">${ch(t,sub,o.acao||'')}${body}${o.nota?`<p class="gvNote">${o.nota}</p>`:''}</section>`;
+// barras horizontais empilhadas
+function stack(rows,series,o={}){const fmt=o.fmt||num,max=Math.max(1,...rows.map(r=>r.v.reduce((a,b)=>a+b,0)));
+ if(!rows.length)return '<p class="muted">Sem dados no período.</p>';
+ return leg(series)+rows.map(r=>{const tot=r.v.reduce((a,b)=>a+b,0);return `<div class="gvRow ${r.click?'click':''}" ${r.click?`onclick="${q(r.click)}"`:''}><span title="${q(r.l)}">${q(r.l)}</span><div class="gvTrack"><div class="gvStack" style="width:${tot/max*85}%">${r.v.map((v,i)=>v?`<i style="width:${v/tot*100}%;background:${series[i].c||C[i]}" data-tip="<b>${q(r.l)}</b><br>${q(series[i].n)}: ${q(fmt(v))}"></i>`:'').join('')}</div><b>${q(o.tot?o.tot(r):fmt(tot))}</b></div></div>`}).join('');}
+// barras horizontais agrupadas
+function group(rows,series,o={}){const fmt=o.fmt||num,max=Math.max(1,...rows.flatMap(r=>r.v));
+ if(!rows.length)return '<p class="muted">Sem dados no período.</p>';
+ return leg(series)+rows.map(r=>`<div class="gvRow ${r.click?'click':''}" ${r.click?`onclick="${q(r.click)}"`:''}><span title="${q(r.l)}">${q(r.l)}</span><div class="gvGroup">${r.v.map((v,i)=>`<div class="gvTrack"><i style="width:${Math.max(.4,v/max*85)}%;background:${series[i].c||C[i]}" data-tip="<b>${q(r.l)}</b><br>${q(series[i].n)}: ${q(fmt(v))}"></i><b>${q(fmt(v))}</b></div>`).join('')}</div></div>`).join('');}
+// barras de uma série só
+const single=(rows,o={})=>stack(rows.map(r=>({l:r.l,v:[r.v],click:r.click})),[{n:o.n||'Valor',c:UNI}],o);
+// colunas verticais (agrupadas ou empilhadas) em SVG, um eixo só
+function cols(cats,series,data,o={}){const fmt=o.fmt||num,W=620,H=230,L=58,B=26,TOP=14,pw=W-L-8,ph=H-B-TOP,n=cats.length,st=!!o.stack;
+ const tot=i=>series.reduce((s,_,k)=>s+data[k][i],0),mx=Math.max(1,...(st?cats.map((_,i)=>tot(i)):data.flat()));
+ const step=Math.pow(10,Math.floor(Math.log10(mx))),nice=Math.ceil(mx/step)*step,ticks=[0,.5,1].map(f=>nice*f);
+ const y=v=>TOP+ph-(v/nice)*ph,cw=pw/n,bw=st?Math.min(38,cw*.5):Math.min(22,(cw*.7)/series.length);
+ let g=ticks.map(t=>`<line x1="${L}" x2="${W-8}" y1="${y(t)}" y2="${y(t)}" stroke="${t?'#edf1ef':'#c9d4d0'}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="10.5" fill="#667b7d">${q(fmt(t))}</text>`).join('');
+ cats.forEach((c,i)=>{const x0=L+i*cw+cw/2;g+=`<text x="${x0}" y="${H-8}" text-anchor="middle" font-size="11" fill="#667b7d">${q(c)}</text>`;
+  if(st){let acc=0;series.forEach((s,k)=>{const v=data[k][i];if(!v)return;const y1=y(acc+v),h=y(acc)-y1-(acc?2:0);acc+=v;g+=`<rect x="${x0-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,h)}" rx="${k===series.length-1||series.slice(k+1).every((_,j)=>!data[k+1+j][i])?4:0}" fill="${s.c||C[k]}" data-tip="<b>${q(c)}</b><br>${q(s.n)}: ${q(fmt(v))}"/>`});
+   g+=`<text x="${x0}" y="${y(tot(i))-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#243c40">${q(fmt(tot(i)))}</text>`}
+  else series.forEach((s,k)=>{const v=data[k][i],x=x0-(series.length*(bw+2))/2+k*(bw+2);g+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(v?2:0,y(0)-y(v))}" rx="3" fill="${s.c||C[k]}" data-tip="<b>${q(c)}</b><br>${q(s.n)}: ${q(fmt(v))}"/>`;if(o.labels!==false&&v)g+=`<text x="${x+bw/2}" y="${y(v)-4}" text-anchor="middle" font-size="10" fill="#243c40">${q(fmt(v))}</text>`})});
+ return leg(series)+`<div class="gvCols"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${q(o.aria||'Gráfico de colunas')}">${g}</svg></div>`;}
+window.gv={stack,group,single,cols,C};
+// ---------- histórico de exemplo (jul a nov), por modalidade ----------
+const MESES=['jul/26','ago/26','set/26','out/26','nov/26'],ATU='dez/26 (até '+T.fd(TODAY).slice(0,5)+')';
+let sd=7;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+const PESO={'Garantia':5,'Patrimonial':4,'Responsabilidade Civil':3,'Transportes':3,'Linhas Financeiras':2,'Engenharia':2,'Automóveis e Frotas':2,'Vida e Benefícios':2};
+const HIST={};T.MODS.forEach(m=>{const p=PESO[m.n]||(rnd()<.4?1:0);HIST[m.n]=MESES.map((_,i)=>{const e=Math.round(p*(0.6+rnd()*0.9)+i*0.15*p/3),l=Math.round(p*rnd()*0.5);return {e,l,com:e*(18000+rnd()*42000),is:e*(2.5e6+rnd()*9e6)}})});
+function evolucao(mods){const ds=T.demandas.filter(d=>d.tipo==='Nova'&&mods.includes(d.mod)),ini=TODAY-(new Date(TODAY).getUTCDate()-1)*D;
+ const e=MESES.map((_,i)=>mods.reduce((s,m)=>s+HIST[m][i].e,0)),l=MESES.map((_,i)=>mods.reduce((s,m)=>s+HIST[m][i].l,0)),c=MESES.map((_,i)=>mods.reduce((s,m)=>s+HIST[m][i].com,0));
+ const em=ds.filter(d=>d.fase==='Emitida'&&(d.emitida||0)>=ini),pe=ds.filter(d=>T.perdida(d)&&d.desde>=ini);
+ return {cats:[...MESES,ATU],e:[...e,em.length],l:[...l,pe.length],c:[...c,em.reduce((s,d)=>s+T.comD(d),0)]}}
+const notaHist='Julho a novembro: histórico de exemplo, fictício. Dezembro: processos do protótipo até a data de referência.';
+// ---------- blocos de dados ----------
+const grp=d=>T.grupoPend(d);
+function seguradoras(ds){const S={};ds.forEach(d=>d.segs.forEach(s=>{const o=S[s.nome]=S[s.nome]||{n:s.nome,dem:0,emi:0,rec:0,pot:0,is:0};o.dem++;o.is+=d.is;
+ if(s.st==='Recusou'||d.fase==='Recusada'&&d.props.some(p=>p.seg===s.nome&&p.enviada))o.rec++;if(d.fase==='Emitida'&&(T.melhor(d)||{}).seg===s.nome)o.emi++;
+ const p=d.props.find(x=>x.seg===s.nome);if(p&&T.ativa(d))o.pot+=p.premio*(1+(p.agravo||0)/100)*p.com/100}));return Object.values(S).sort((a,b)=>b.dem-a.dem)}
+const RES=[{n:'Ganhas (emitidas)'},{n:'Perdidas'},{n:'Em andamento'}];
+const res=r=>[r.filter(T.emitP).length,r.filter(T.perdP).length,r.filter(T.ativa).length];
+const lista=(t,r)=>`listaModal('${t.replace(/'/g,'')}',${T.idsJ(r)})`;
+const inserir=(h,bloco)=>{const i=h.indexOf('<section');return i<0?h+bloco:h.slice(0,i)+bloco+h.slice(i)};
+// ---------- gerente de subscrição ----------
+const prevG=pages.tecGestor;
+pages.tecGestor=function(){const h=prevG();const mods=T.gestorMods(),m=state.gTab&&state.gTab!=='Todas'?[state.gTab]:mods;
+ const ds=T.demandas.filter(d=>d.tipo==='Nova'&&m.includes(d.mod)&&T.movP(d)),todos=T.demandas.filter(d=>m.includes(d.mod)&&T.movP(d)),at=todos.filter(T.ativa);
+ const tecs=T.tecnicos().filter(t=>t.mods.some(x=>m.includes(x)));const ev=evolucao(m),segs=seguradoras(ds).slice(0,8);
+ const bloco=`<div class="gvGrid">`+
+ card('Ganhas, perdidas e em andamento','Por modalidade · '+state.rp+' · clique na barra para ver os processos',stack(m.map(md=>{const r=ds.filter(d=>d.mod===md);return {l:md,v:res(r),click:lista(md,r)}}).filter(r=>r.v.some(Boolean)),RES))+
+ card('Com quem está parado','Processos em andamento (demandas, endossos e sinistros)',`<div class="gvHero"><div><small>Em andamento</small><strong>${at.length}</strong></div><div><small>Precisa de atenção</small><strong style="color:var(--red)">${at.filter(T.atencao).length}</strong></div></div>`+single(['Área técnica','Seguradora','Comercial','Cliente'].map(g=>{const r=at.filter(d=>grp(d)===g);return {l:g,v:r.length,click:lista('Com '+g,r)}}),{n:'Processos'}))+
+ card('Termômetro por seguradora','Demandas enviadas, emitidas e recusadas · '+state.rp+' e em andamento',group(segs.map(s=>({l:s.n,v:[s.dem,s.emi,s.rec]})),[{n:'Demandas enviadas'},{n:'Emitidas'},{n:'Recusadas (seguradora ou cliente)'}]),{wide:false})+
+ card('Fila por técnico','Em andamento · no prazo e precisa de atenção · clique para abrir a fila',stack(tecs.map(t=>{const r=at.filter(d=>d.tecnico===t.nome);return {l:t.nome+(t.disp===false?' (indisp.)':''),v:[r.filter(d=>!T.atencao(d)).length,r.filter(T.atencao).length],click:`verFila('${t.nome}')`}}),[{n:'No prazo',c:C[0]},{n:'Precisa de atenção',c:C[1]}]))+
+ card('Evolução mensal','Emitidas e perdidas por mês',cols(ev.cats,[{n:'Emitidas'},{n:'Perdidas'}],[ev.e,ev.l],{aria:'Emitidas e perdidas por mês'}),{nota:notaHist})+
+ card('Potencial de comissão','Em andamento, por modalidade · proposta aceita ou a de maior prêmio',single(m.map(md=>{const r=ds.filter(d=>d.mod===md&&T.ativa(d));return {l:md,v:r.reduce((s,d)=>s+T.comD(d),0),click:lista(md+' em andamento',r)}}).filter(r=>r.v>0).sort((a,b)=>b.v-a.v),{n:'Potencial de comissão',fmt:brlK}))+
+ `</div>`;
+ return inserir(h,bloco)};
+// ---------- administrador técnico ----------
+const prevM=pages.tecMaster;
+pages.tecMaster=function(){const h=prevM();const all=T.demandas.filter(d=>d.tipo==='Nova'),mv=all.filter(T.movP),ger=T.pessoas.filter(p=>p.papel==='Gerente de subscrição');
+ const gr=g=>mv.filter(d=>g.mods.includes(d.mod)),ev=evolucao(T.MODS.map(x=>x.n)),segs=seguradoras(mv).slice(0,8);
+ const em=all.filter(T.emitP),pe=all.filter(T.perdP),an=all.filter(T.ativa),tx=em.length+pe.length?Math.round(em.length/(em.length+pe.length)*100):0;
+ const bloco=`<div class="gvGrid">`+
+ card('Resultado do período',state.rp+' · ganhas e perdidas no período, em andamento hoje',`<div class="gvHero"><div><small>Ganhas</small><strong>${em.length}</strong></div><div><small>Perdidas</small><strong>${pe.length}</strong></div><div><small>Em andamento</small><strong>${an.length}</strong></div><div><small>Taxa de conversão</small><strong>${tx}%</strong></div></div>`+stack([{l:'Toda a área técnica',v:[em.length,pe.length,an.length]}],RES)+`<p class="gvNote">Taxa de conversão = ganhas ÷ (ganhas + perdidas) no período.</p>`)+
+ card('Evolução mensal','Emitidas e perdidas por mês',cols(ev.cats,[{n:'Emitidas'},{n:'Perdidas'}],[ev.e,ev.l],{aria:'Emitidas e perdidas por mês'}),{nota:notaHist})+
+ card('Resultado por gerência','Ganhas, perdidas e em andamento · clique para abrir o painel do gerente',stack(ger.map(g=>({l:g.nome+' · '+g.mods.join(', '),v:res(gr(g)),click:`verGerente('${g.nome}')`})),RES))+
+ card('Potencial de comissão por gerência','Em andamento · proposta aceita ou a de maior prêmio',single(ger.map(g=>({l:g.nome,v:gr(g).filter(T.ativa).reduce((s,d)=>s+T.comD(d),0),click:`verGerente('${g.nome}')`})).sort((a,b)=>b.v-a.v),{n:'Potencial de comissão',fmt:brlK}))+
+ card('Importância segurada por gerência','Demandas do período e em andamento',single(ger.map(g=>({l:g.nome,v:gr(g).reduce((s,d)=>s+d.is,0),click:`verGerente('${g.nome}')`})).sort((a,b)=>b.v-a.v),{n:'Importância segurada',fmt:brlK}))+
+ card('Comissão emitida por mês','Comissão das apólices emitidas',cols(ev.cats,[{n:'Comissão emitida',c:UNI}],[ev.c],{fmt:brlK,aria:'Comissão emitida por mês'}),{nota:notaHist})+
+ card('Termômetro por seguradora','Demandas enviadas, emitidas e recusadas · '+state.rp+' e em andamento',group(segs.map(s=>({l:s.n,v:[s.dem,s.emi,s.rec]})),[{n:'Demandas enviadas'},{n:'Emitidas'},{n:'Recusadas (seguradora ou cliente)'}]))+
+ card('Potencial de comissão por seguradora','Em andamento · se a proposta dela for a escolhida',single(segs.filter(s=>s.pot>0).sort((a,b)=>b.pot-a.pot).map(s=>({l:s.n,v:s.pot})),{n:'Potencial de comissão',fmt:brlK}))+
+ card('Por modalidade','Ganhas, perdidas e em andamento · só modalidades com movimento',stack(T.MODS.map(md=>{const r=mv.filter(d=>d.mod===md.n);return {l:md.n,v:res(r),click:lista(md.n,r)}}).filter(r=>r.v.some(Boolean)).sort((a,b)=>b.v.reduce((x,y)=>x+y)-a.v.reduce((x,y)=>x+y)),RES),{wide:true})+
+ `</div>`;
+ return inserir(h,bloco)};
+// ---------- administrador ----------
+const prevA=pages.adminVisao;
+pages.adminVisao=function(){const h=prevA();const t=T.demandas,all=F.todas(),at=t.filter(T.ativa);
+ const meses=[...new Set(all.map(l=>F.mk(l.x.due)))].sort().filter(k=>k>='2026-08'&&k<='2027-01');
+ const S=['Recebida','Em atraso','Aguardando confirmação'],rec=S.map(s=>meses.map(k=>F.soma(all.filter(l=>F.mk(l.x.due)===k&&l.s===s)))),cm=[...new Set(F.contas.map(c=>F.mk(c.due)))].sort();
+ const ger=T.pessoas.filter(p=>p.papel==='Gerente de subscrição'),mv=t.filter(d=>d.tipo==='Nova'&&T.movP(d));
+ const bloco=`<div class="gvGrid">`+
+ card('Recebimentos por mês','Comissão das parcelas: recebida, em atraso e aguardando confirmação',cols(meses.map(F.mLabel),S.map(n=>({n})),rec,{stack:true,fmt:brlK,aria:'Recebimentos por mês'}),{acao:btn('Abrir',"go('receb')",'chev')})+
+ card('Contas a pagar','Previsão por mês: pago e a pagar',cols(cm.map(F.mLabel),[{n:'Pago'},{n:'A pagar'}],[cm.map(k=>F.contas.filter(c=>F.mk(c.due)===k&&c.pagaEm).reduce((s,c)=>s+c.valor,0)),cm.map(k=>F.contas.filter(c=>F.mk(c.due)===k&&!c.pagaEm).reduce((s,c)=>s+c.valor,0))],{stack:true,fmt:brlK,aria:'Contas a pagar por mês'}),{acao:btn('Abrir',"go('contas')",'chev')})+
+ card('Processos em andamento por comercial','Com quem está parado · clique para abrir as demandas',stack(T.COMERCIAIS.map(c=>{const r=at.filter(d=>d.comercial===c);return {l:c,v:['Área técnica','Seguradora','Comercial','Cliente'].map(g=>r.filter(d=>grp(d)===g).length),click:`(function(){pfLimpar();state.pf.comercial='${c}';go('opPainel')})()`}}),['Área técnica','Seguradora','Comercial','Cliente'].map(n=>({n}))))+
+ card('Área técnica por gerência','Ganhas, perdidas e em andamento · '+state.rp,stack(ger.map(g=>({l:g.nome,v:res(mv.filter(d=>g.mods.includes(d.mod)))})),RES),{acao:btn('Painel técnico',"go('tecMaster')",'chev')})+
+ `</div>`;
+ return inserir(h,bloco)};
+// ---------- correção (15/12): comunicar sinistro da corretora usa o fluxo novo (processo acompanhado por técnico e comercial) ----------
+const oldClaim=window.v8NewClaim;
+window.v8NewClaim=v8NewClaim=function(id){if(state.role==='broker')return id?comunicarSin(id):escolherApol('sinistro');return oldClaim.apply(this,arguments)};
+const prevPD=policyDetail;policyDetail=function(id){prevPD(id);if(state.role!=='broker')return;document.querySelectorAll('#modal button[onclick^="v8NewClaim"]').forEach(b=>{if(document.querySelector('#modal button[onclick^="comunicarSin"]'))b.remove()})};
 })();
 
 </script></body></html>
