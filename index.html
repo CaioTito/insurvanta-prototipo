@@ -1026,9 +1026,9 @@ function painelProc(base,o){
  const cards=['Área técnica','Seguradora','Comercial','Cliente'].map(g=>{const r=bc.filter(d=>grupoPend(d)===g);return metric(g==='Comercial'&&o.voce?'Com você (comercial)':'Com '+(g==='Área técnica'?'a área técnica':g==='Seguradora'?'a seguradora':g==='Comercial'?'o comercial':'o cliente'),String(r.length),'Clique para filtrar',{'Área técnica':'users','Seguradora':'shield','Comercial':'wallet','Cliente':'files'}[g],`pfSet('com','${f.com===g?'Todos':g}')`)});
  const at=bc.filter(atencao);
  const rows=filtra(base);
- const tipos=['Todos','Nova demanda','Endosso','Sinistro'];
+ const tipos=o.tipos||['Todos','Nova demanda','Endosso','Sinistro'];
  return kpis(cards)+
- `<div class="subnav">${tipos.map(t=>{const n=t==='Todos'?bt.length:bt.filter(d=>tipoL(d)===t).length;return `<button class="btn ${f.tipo===t?'selected':''}" onclick="pfSet('tipo','${t}')">${t} · ${n}</button>`}).join('')}<button class="btn ${f.com==='Precisa de atenção'?'selected':''}" onclick="pfSet('com','${f.com==='Precisa de atenção'?'Todos':'Precisa de atenção'}')" style="border-color:#e8c9c8;color:#a14f50">Precisa de atenção · ${at.length}</button></div>`+
+ `<div class="subnav">${o.semTipo?'':tipos.map(t=>{const n=t==='Todos'?bt.length:bt.filter(d=>tipoL(d)===t).length;return `<button class="btn ${f.tipo===t?'selected':''}" onclick="pfSet('tipo','${t}')">${t} · ${n}</button>`}).join('')}<button class="btn ${f.com==='Precisa de atenção'?'selected':''}" onclick="pfSet('com','${f.com==='Precisa de atenção'?'Todos':'Precisa de atenção'}')" style="border-color:#e8c9c8;color:#a14f50">Precisa de atenção · ${at.length}</button></div>`+
  `<section class="card pad" id="procTable">${ch(o.titLista||'Processos',rows.length+' no filtro'+(f.com!=='Todos'?' · '+f.com:''),btn('Limpar filtros','pfLimpar()','close'))}
  <div class="parcFilters">${sel('st','Situação',['Em andamento','Finalizados','Todos'])}${sel('cli','Cliente',['Todos',...uniq(base.map(d=>d.client))])}${o.comercial?sel('comercial','Comercial',['Todos',...uniq(base.map(d=>d.comercial))]):''}${sel('mod','Modalidade',['Todas',...uniq(base.map(d=>d.mod))])}${sel('fase','Fase',['Todas',...uniq(base.map(d=>d.fase))])}${sel('min','Tempo parado',['Qualquer','3+ dias úteis','5+ dias úteis','10+ dias úteis'])}${sel('per','Abertura',['Todos','Este mês','Últimos 30 dias','Últimos 90 dias'])}</div>
  ${lista(rows)}</section>`}
@@ -1045,11 +1045,11 @@ function filaPage(){
 }
 // ---------- painel da operação do comercial e do administrador (14/12) ----------
 function opPainel(){
-  const pf=state.perfil,adm=pf==='admin',base=demandas.filter(d=>adm||d.comercial===P.comercial.pessoa);
+  const pf=state.perfil,adm=pf==='admin',base=demandas.filter(d=>d.tipo!=='Sinistro'&&(adm||d.comercial===P.comercial.pessoa));if(state.pf.tipo==='Sinistro')state.pf.tipo='Todos';
   const av=(window.finAvisosV12||[]).filter(a=>adm||a.comercial===P.comercial.pessoa);
-  return head(adm?'Operação de todos os comerciais':'Demandas',adm?'Todos os clientes da corretora · filtre por comercial':`${P.comercial.pessoa} · novas demandas, endossos e sinistros dos seus clientes`,
-   btn('Criar oportunidade','novaDem()','plus',true)+btn('Pedir endosso','escolherApol(\'endosso\')','files')+btn('Comunicar sinistro','escolherApol(\'sinistro\')','shield'),'Corretora · '+P[pf].label)+
-  painelProc(base,{comercial:adm,voce:!adm,titLista:'Processos'})+
+  return head(adm?'Operação de todos os comerciais':'Demandas',adm?'Novas demandas e endossos de todos os clientes · filtre por comercial · sinistros ficam no menu Sinistros':`${P.comercial.pessoa} · novas demandas e endossos dos seus clientes · sinistros ficam no menu Sinistros`,
+   btn('Criar oportunidade','novaDem()','plus',true)+btn('Pedir endosso','escolherApol(\'endosso\')','files'),'Corretora · '+P[pf].label)+
+  painelProc(base,{comercial:adm,voce:!adm,titLista:'Processos',tipos:['Todos','Nova demanda','Endosso']})+
   (av.length?`<section class="card pad" style="border-color:#e8c9c8">${ch('Parcelas em atraso avisadas pelo financeiro','Verifique com o cliente')}${table5(['Aviso','Comercial','Cliente','Apólice','Parcela','Valor','Vencimento'],av.flatMap(a=>a.itens.map(x=>[fd(a.quando),esc(a.comercial),esc(x.cliente),esc(x.apolice)+(x.end?'<br><small>Endosso '+x.end+'</small>':''),esc(x.parcela),money2(x.valor),fd(x.venc)])))}</section>`:'')+
   `<div class="info">Do painel você cria oportunidade, pede endosso e comunica sinistro, sempre de um cliente ${adm?'da corretora':'da sua carteira'}. Sinistros seguem as etapas do protótipo; as regras do E14 ${tbd('a definir')}.</div>`;
 }
@@ -1360,6 +1360,12 @@ showAlerts=function(){if(state.role!=='broker'||state.perfil==='financeiro')retu
  const ls=avisos.filter(a=>{const d=D_(a.d);return d&&vejo(d)&&(!alvo||a.para.includes(alvo)||a.para.includes('técnico')&&state.perfil!=='comercial')});
  modal('Avisos da área técnica','No sistema e também por e-mail',ls.map(a=>`<button class="alertrow alertButton" onclick="abrirDem('${a.d}')"><div style="flex:1;text-align:left"><h3>${esc(a.txt)}</h3><p>Para: ${esc(a.para.join(', '))}${a.para.includes('cliente')?' (cliente: por e-mail; portal na Entrega 5)':''} · <span class="tag gray">também por e-mail</span></p></div>${I('chev',14)}</button>`).join('')||'<p class="muted">Sem avisos.</p>')};
 // ---------- navegação ----------
+// sinistros (15/12): saem das Demandas e ficam no menu Sinistros, acompanhados por comercial e área técnica
+const prevClaims=pages.claims;
+pages.claims=function(){const h=prevClaims();if(state.role!=='broker'||!['comercial','admin'].includes(state.perfil))return h;const adm=state.perfil==='admin';
+ const base=demandas.filter(d=>d.tipo==='Sinistro'&&(adm||d.comercial===P.comercial.pessoa)),t=state.pf.tipo;state.pf.tipo='Todos';
+ const b=`<div class="info">Sinistros comunicados pela corretora viram processo acompanhado pelo comercial e pela área técnica. Use "Comunicar sinistro" e escolha a apólice.</div>`+painelProc(base,{comercial:adm,voce:!adm,titLista:'Sinistros em acompanhamento',semTipo:true});state.pf.tipo=t;
+ const i=h.indexOf('<div class="kpis"');return i<0?h+b:h.slice(0,i)+b+h.slice(i)};
 pages.tecFila=filaPage;pages.tecResultados=resultadosPage;pages.tecGestor=gestorPage;pages.tecMaster=masterPage;pages.tecPerfis=perfisPage;pages.opPainel=opPainel;
 window.navHookV10=base=>{
  const pf=state.perfil,cons=['Consulta',[['policies','Carteira de apólices','files'],['partners','Clientes e seguradoras','users'],['renewals','Renovações','calendar'],['claims','Sinistros','shield']]];
@@ -1615,7 +1621,19 @@ function adminPage(){
 const prevOp=pages.opPainel;pages.opPainel=function(){const h=prevOp(),adm=state.perfil==='admin',a=boletos.filter(v=>adm||v.comercial===P.comercial.pessoa);if(!a.length)return h;
  const sec=`<section class="card pad" style="border-color:#e8d9b0">${ch('Boletos que vencem em até 5 dias, sinalizados pelo financeiro','O cliente também recebeu o aviso no sistema')}${table5(['Sinalizado em','Comercial','Cliente','Apólice','Parcela','Valor','Vencimento'],a.flatMap(v=>v.itens.map(x=>[fd(v.quando),esc(v.comercial),esc(x.cliente),esc(x.apolice)+(x.end?'<br><small>Endosso '+x.end+'</small>':''),esc(x.parcela),money2(x.valor),fd(x.venc)])))}</section>`;
  const i=h.lastIndexOf('<div class="info">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)};
-window.v12fin={todas,contas,stC,mk,mLabel,soma};pages.receb=recebPage;pages.contas=contasPage;pages.adminVisao=adminPage;
+window.v12fin={todas,contas,stC,mk,mLabel,soma};
+// ---------- minhas comissões do comercial (15/12): por mês, com a parcela ----------
+state.cm={mes:mk(TODAY)};window.cmSet=v=>{state.cm.mes=v;render()};
+const prevFinance=pages.finance;
+pages.finance=function(){const h=prevFinance();if(state.role!=='broker'||state.perfil!=='comercial')return h;
+ const eu=P.comercial.pessoa,all=todas().filter(l=>l.com===eu),meses=[...new Set(all.map(l=>mk(l.x.due)))].sort().filter(k=>k>='2026-07'&&k<='2027-03'),f=state.cm;
+ const rows=all.filter(l=>f.mes==='Todos'||mk(l.x.due)===f.mes).sort((a,b)=>a.x.due-b.x.due),sR=s=>soma(rows.filter(l=>l.s===s));
+ const b=`<section class="card pad">${ch('Comissões por mês',eu+' · parcelas dos seus clientes, mês a mês')}
+ <div class="subnav" style="flex-wrap:wrap">${meses.map(k=>{const a=all.filter(l=>mk(l.x.due)===k);return `<button class="btn ${f.mes===k?'selected':''}" onclick="cmSet('${k}')">${mLabel(k)} · ${brl(soma(a))}</button>`}).join('')}<button class="btn ${f.mes==='Todos'?'selected':''}" onclick="cmSet('Todos')">Todos os meses</button></div>
+ <div class="gvHero" style="display:flex;gap:26px;flex-wrap:wrap;margin:4px 0 12px">${[['Total do mês',soma(rows)],['Recebida',sR('Recebida')],['Aguardando confirmação',sR('Aguardando confirmação')],['Em atraso',sR('Em atraso')]].map(([l,v])=>`<div><small class="muted" style="display:block;font-size:11px">${l}</small><strong style="font-size:20px">${brl(v)}</strong></div>`).join('')}<div><small class="muted" style="display:block;font-size:11px">Parcelas</small><strong style="font-size:20px">${rows.length}</strong></div></div>
+ ${table5(['Vencimento','Cliente','Seguradora · modalidade','Apólice','Parcela','Valor da parcela','Comissão','Situação'],rows.map(l=>{const x=l.x;return [fd(x.due),esc(l.cli),`${esc(l.seg)}<br><small>${esc(l.mod)}</small>`,`<button class="link" onclick="policyDetail('${l.p.id}')">${esc(l.p.id)}</button>${x.end?'<br><small>Endosso nº '+x.end+'</small>':''}`,`<strong>${x.k} de ${x.n}</strong>`,money2(x.valCli),`<b>${money2(x.valCom)}</b>`,tagSit(l.s)]}))}
+ <p class="muted" style="font-size:11px">Comissão da corretora na parcela, dividida igualmente entre as parcelas (base de cálculo no E9). A parte do comercial ${tbd('a definir')}. Valores fictícios.</p></section>`;
+ const i=h.indexOf('<div class="kpis"');return i<0?h+b:h.slice(0,i)+b+h.slice(i)};pages.receb=recebPage;pages.contas=contasPage;pages.adminVisao=adminPage;
 const prevHook=window.navHookV10;
 window.navHookV10=base=>{const b=prevHook(base),pf=state.perfil;
  const fin=[['receb','Recebimentos do mês','wallet'],['contas','Contas a pagar','calendar']];
